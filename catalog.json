@@ -89,7 +89,8 @@
     "img": "img/det-caf130-lateral.jpg",
     "cap": "Tampa da tolva e acesso para limpeza"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "quebrador",
@@ -152,7 +153,8 @@
     "img": "img/det-quebrador-painel.jpg",
     "cap": "Painel IP67 e tampa frontal com amortecedor"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "caf114i",
@@ -218,7 +220,8 @@
     "img": "img/det-caf114i-lateral.jpg",
     "cap": "Boca de moagem e painel de comando"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "mmc160",
@@ -281,7 +284,8 @@
    "Plataforma de inspeção monitorada por sensor homologado — NR10 e NR12"
   ],
   "indicado": "Frigoríficos e indústrias de médio e grande porte com moagem contínua acima de 1.500 kg/h.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "mmc200",
@@ -344,7 +348,8 @@
    "Proteções laterais removíveis com borracha de vedação atóxica"
   ],
   "indicado": "Frigoríficos de grande porte e indústrias de alto volume com demanda acima de 3.000 kg/h.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "esteira1600",
@@ -419,7 +424,8 @@
     "img": "img/det-esteira1600-talisca.jpg",
     "cap": "Esteira taliscada e calha coletora"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "esteira2000",
@@ -494,7 +500,8 @@
     "img": "img/det-esteira2000-talisca.jpg",
     "cap": "Esteira taliscada e calha coletora"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "rosca1800",
@@ -564,7 +571,8 @@
     "img": "img/det-rosca1800-helicoide.jpg",
     "cap": "Funil de alimentação e tubo helicoidal"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "caf300",
@@ -638,7 +646,8 @@
     "img": "img/det-caf300-frontal.jpg",
     "cap": "Painel CLP/IHM e descarga frontal"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "m500",
@@ -692,7 +701,8 @@
    "Dosador de líquidos opcional, programado pela própria receita no IHM"
   ],
   "indicado": "Indústrias de embutidos, blends e massas temperadas que precisam de lotes maiores sem perder padronização.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "tumbler800",
@@ -754,7 +764,8 @@
    "Tampa frontal em suporte giratório e sistema inteligente de descarregamento"
   ],
   "indicado": "Indústrias de carne que trabalham com marinados, defumados, salga e produtos temperados.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "e30",
@@ -837,7 +848,8 @@
     "img": "img/det-e30-operacao.jpg",
     "cap": "Em operação"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "carro",
@@ -896,7 +908,8 @@
     "img": "img/det-carro-bojo.jpg",
     "cap": "Bojo de 200 L em aço inox AISI 304"
    }
-  ]
+  ],
+  "kit": []
  },
  {
   "id": "elevador",
@@ -946,7 +959,8 @@
    "Painel de comando com botoeiras de subir e descer, emergência e rearme"
   ],
   "indicado": "Frigoríficos e indústrias que alimentam moedores, misturadeiras e silos com carros de 200 litros.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "caf106",
@@ -1014,7 +1028,8 @@
    "Cruzeta: Aço"
   ],
   "indicado": "Frigoríficos, açougues de alto volume, supermercados, cozinhas industriais e fábricas de embutidos na produção de carne moída, hambúrgueres, almôndegas e linguiças.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "caf114",
@@ -1082,7 +1097,8 @@
    "Cruzeta: Aço"
   ],
   "indicado": "Frigoríficos, açougues de alto volume, supermercados, cozinhas industriais e fábricas de embutidos na produção de carne moída, hambúrgueres, almôndegas e linguiças.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "caf82",
@@ -1146,11 +1162,28 @@
   ],
   "dif": [
    "Equipamento total inox",
-   "Bocal, Caracol, Volante, Disco e Cruzeta em aço inox",
-   "Acessórios inclusos: 1 disco 5mm; 1 cruzeta dupla; 1 disco 8mm; 1 cruzeta S"
+   "Bocal, Caracol, Volante, Disco e Cruzeta em aço inox"
   ],
   "indicado": "Frigoríficos, açougues de alto volume, supermercados, cozinhas industriais e fábricas de embutidos na produção de carne moída, hambúrgueres, almôndegas e linguiças.",
-  "parts": []
+  "parts": [],
+  "kit": [
+   {
+    "img": "img/kit-952050.jpg",
+    "cap": "1 Disco 5 mm"
+   },
+   {
+    "img": "img/kit-1062080.jpg",
+    "cap": "1 Disco 8 mm"
+   },
+   {
+    "img": "img/kit-986110.jpg",
+    "cap": "1 Cruzeta dupla"
+   },
+   {
+    "img": "img/kit-226100.jpg",
+    "cap": "1 Cruzeta simples"
+   }
+  ]
  },
  {
   "id": "hg22",
@@ -1222,11 +1255,20 @@
   ],
   "dif": [
    "Equipamento total inox, em conformidade com a NR-12",
-   "Bocal, Caracol, Volante, Disco e Cruzetas em aço inox",
-   "Acessórios inclusos: 1 Cruzeta simples; 1 Disco 5mm"
+   "Bocal, Caracol, Volante, Disco e Cruzetas em aço inox"
   ],
   "indicado": "Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
-  "parts": []
+  "parts": [],
+  "kit": [
+   {
+    "img": "img/kit-222050.jpg",
+    "cap": "1 Disco 5 mm"
+   },
+   {
+    "img": "img/kit-226100.jpg",
+    "cap": "1 Cruzeta simples"
+   }
+  ]
  },
  {
   "id": "hg98",
@@ -1299,11 +1341,24 @@
   "dif": [
    "Equipamento total inox, em conformidade com a NR-12",
    "Bocal, Caracol, Volante, Disco, Cruzetas e Pré cortador em aço inox",
-   "Tampa: Acrílico",
-   "Acessórios inclusos: 1 Cruzeta dupla; 1 Disco 5mm; 1 pré-cortador"
+   "Tampa: Acrílico"
   ],
   "indicado": "Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
-  "parts": []
+  "parts": [],
+  "kit": [
+   {
+    "img": "img/kit-952050.jpg",
+    "cap": "1 Disco 5 mm"
+   },
+   {
+    "img": "img/kit-986110.jpg",
+    "cap": "1 Cruzeta dupla"
+   },
+   {
+    "img": "img/kit-952500.jpg",
+    "cap": "1 Pré-cortador"
+   }
+  ]
  },
  {
   "id": "hg8098",
@@ -1371,11 +1426,24 @@
   ],
   "dif": [
    "Equipamento total inox",
-   "Bocal, Caracol, Volante, Disco, Cruzetas e Pré cortador em aço inox",
-   "Acessórios inclusos: 1 Cruzeta dupla; 1 Disco 5mm; 1 pré-cortador"
+   "Bocal, Caracol, Volante, Disco, Cruzetas e Pré cortador em aço inox"
   ],
   "indicado": "Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
-  "parts": []
+  "parts": [],
+  "kit": [
+   {
+    "img": "img/kit-952050.jpg",
+    "cap": "1 Disco 5 mm"
+   },
+   {
+    "img": "img/kit-986110.jpg",
+    "cap": "1 Cruzeta dupla"
+   },
+   {
+    "img": "img/kit-952500.jpg",
+    "cap": "1 Pré-cortador"
+   }
+  ]
  },
  {
   "id": "hg120",
@@ -1443,11 +1511,24 @@
   ],
   "dif": [
    "Equipamento total inox",
-   "Bocal, Caracol, Volante, Disco, Cruzetas e Pré cortador em aço inox",
-   "Acessórios inclusos: 1 Cruzeta dupla; 1 Disco 5mm; 1 Pré-cortador"
+   "Bocal, Caracol, Volante, Disco, Cruzetas e Pré cortador em aço inox"
   ],
   "indicado": "Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
-  "parts": []
+  "parts": [],
+  "kit": [
+   {
+    "img": "img/kit-1142050.jpg",
+    "cap": "1 Disco 5 mm"
+   },
+   {
+    "img": "img/kit-986110.jpg",
+    "cap": "1 Cruzeta dupla"
+   },
+   {
+    "img": "img/kit-1142500.jpg",
+    "cap": "1 Pré-cortador"
+   }
+  ]
  },
  {
   "id": "hg120ac",
@@ -1529,7 +1610,8 @@
    "Bocal, Caracol, Volante, Disco, Cruzetas e Pré cortador em aço inox"
   ],
   "indicado": "Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "m120",
@@ -1602,7 +1684,8 @@
    "Engrenagens: Ferro Fundido"
   ],
   "indicado": "Fábricas de embutidos, frigoríficos, supermercados e açougues no preparo e tempero de massas para linguiças, hambúrgueres, almôndegas e quibes.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "m121",
@@ -1675,7 +1758,8 @@
    "Engrenagens: Ferro Fundido"
   ],
   "indicado": "Fábricas de embutidos, frigoríficos, supermercados e açougues no preparo e tempero de massas para linguiças, hambúrgueres, almôndegas e quibes.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "m180",
@@ -1748,7 +1832,8 @@
    "Engrenagens: Ferro Fundido"
   ],
   "indicado": "Fábricas de embutidos, frigoríficos, supermercados e açougues no preparo e tempero de massas para linguiças, hambúrgueres, almôndegas e quibes.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "e16h",
@@ -1808,11 +1893,16 @@
   ],
   "dif": [
    "Equipamento total inox",
-   "Tampa, Pistão, Tubo, Estrutura e Funis em aço inox",
-   "Acessórios inclusos: 1 jogo de funis em aço inox contendo:; 1 funil extra fino; 1 funil fino; 1 funil médio; 1 funil grosso; 1 funil extra grosso"
+   "Tampa, Pistão, Tubo, Estrutura e Funis em aço inox"
   ],
   "indicado": "Fábricas de embutidos, frigoríficos, açougues e supermercados na produção de linguiças e embutidos com ritmo constante e menos esforço do operador.",
-  "parts": []
+  "parts": [],
+  "kit": [
+   {
+    "img": "",
+    "cap": "Jogo de 5 funis em aço inox: extra fino, fino, médio, grosso e extra grosso"
+   }
+  ]
  },
  {
   "id": "sfo310s",
@@ -1891,7 +1981,8 @@
    "Polia Interna: Ferro Fundido"
   ],
   "indicado": "Frigoríficos, açougues e supermercados no corte de carnes com osso, peças congeladas, costelas e porcionamento em alto volume.",
-  "parts": []
+  "parts": [],
+  "kit": []
  },
  {
   "id": "vac620",
@@ -1974,6 +2065,7 @@
    "Tampa: Acrílico"
   ],
   "indicado": "Frigoríficos, açougues, supermercados, indústrias de alimentos e restaurantes na embalagem a vácuo de carnes, frios, queijos e porções, aumentando a validade e a apresentação do produto.",
-  "parts": []
+  "parts": [],
+  "kit": []
  }
 ]

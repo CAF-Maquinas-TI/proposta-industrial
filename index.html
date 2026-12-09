@@ -293,8 +293,9 @@ function newEq(id){
   const c = catItem(id);
   return { uid:uidSeq++, id:id||'', qtd:1, valor:'', nome:c?c.nome:'', desc:c?c.desc.join('\n\n'):'', specs:c?c.specs.map(s=>s.join(': ')).join('\n'):'', photo:null, ...tecOf(c) };
 }
-function tecOf(c){ return { dif:c&&c.dif?c.dif.join('\n'):'', indicado:c&&c.indicado||'', parts:c&&c.parts?c.parts.map(p=>({...p})):[] }; }
-const hasDet = e => !!(String(e.dif||'').trim() || (e.parts&&e.parts.length));
+function tecOf(c){ return { dif:c&&c.dif?c.dif.join('\n'):'', indicado:c&&c.indicado||'', parts:c&&c.parts?c.parts.map(p=>({...p})):[], kit:c&&c.kit?c.kit.map(k=>({...k})):[] }; }
+const hasDet = e => !!(String(e.dif||'').trim() || (e.parts&&e.parts.length) || kitOf(e).length);
+const kitOf = e => (e.kit||[]).filter(k=>String(k.cap||'').trim()||k.img).slice(0,4);
 
 function exampleState(){
   const ids=[['caf130',178000],['esteira1600',88500],['rosca1800',120400],['caf300',6500],['e30',null],['carro',179000]];
@@ -309,7 +310,7 @@ function optionsHTML(sel){
 function photoSrc(e){ if(e.photo) return e.photo; if(e.id && e.id!=='__custom') return 'img/'+e.id+'.jpg'; return ''; }
 
 function renderEqs(){
-  const list=$('eqList'); list.textContent='';
+  const list=$('eqList'); const opened=new Set([...list.querySelectorAll('details.edit[open]')].map(d=>d.closest('.eq').dataset.uid)); list.textContent='';
   eqs.forEach((e,i)=>{
     const d=document.createElement('div'); d.className='eq'; d.dataset.uid=e.uid;
     const src=photoSrc(e);
@@ -322,7 +323,7 @@ function renderEqs(){
         <label class="v">Valor unitário (R$)<input id="eq-v-${e.uid}" data-f="valor" class="money" inputmode="decimal" placeholder="0,00" value="${esc(e.valor)}"></label>
         <button class="btn-ghost x" type="button" data-act="rm" aria-label="Remover equipamento ${i+1}">Remover</button>
       </div>
-      <details class="edit"${e.id==='__custom'?' open':''}><summary>Editar textos e ficha</summary>
+      <details class="edit"${e.id==='__custom'||opened.has(String(e.uid))?' open':''}><summary>Editar textos e ficha</summary>
         <div class="inner">
           <label>Nome no slide<input id="eq-n-${e.uid}" data-f="nome" value="${esc(e.nome)}"></label>
           <label>Descrição <small>— parágrafos separados por linha em branco; **texto** sai em negrito</small><textarea id="eq-d-${e.uid}" data-f="desc" rows="7">${esc(e.desc)}</textarea></label>
@@ -332,6 +333,10 @@ function renderEqs(){
           <div class="parts"><span class="parts-h">Fotos de detalhe (caracóis, sensores, caçambas…) — até 4</span>
             ${(e.parts||[]).map((p,j)=>`<div class="part"><img class="thumb" alt="" src="${esc(p.img.startsWith('data:')?p.img:asset(p.img))}"><label>Legenda<input id="eq-pc-${e.uid}-${j}" data-f="pcap" data-i="${j}" value="${esc(p.cap)}"></label><button class="btn-ghost" type="button" data-act="rmpart" data-i="${j}" aria-label="Remover foto de detalhe ${j+1}">Remover</button></div>`).join('')}
             ${(e.parts||[]).length<4?`<div><label class="btn-ghost" style="display:inline-block;cursor:pointer">Adicionar foto de detalhe<input id="eq-pa-${e.uid}" type="file" accept="image/*" data-f="part" hidden></label></div>`:''}
+          </div>
+          <div class="parts"><span class="parts-h">Kit de acessórios que acompanha a máquina (discos, cruzetas, pré-cortador…) — até 4</span>
+            ${(e.kit||[]).map((k,j)=>`<div class="part">${k.img?`<img class="thumb" alt="" src="${esc(k.img.startsWith('data:')?k.img:asset(k.img))}">`:'<div class="thumb"></div>'}<label>Item<input id="eq-kc-${e.uid}-${j}" data-f="kcap" data-i="${j}" value="${esc(k.cap)}" placeholder="Ex.: 1 Disco 5 mm"></label><label class="btn-ghost" style="display:inline-block;cursor:pointer">${k.img?'Trocar foto':'Pôr foto'}<input id="eq-kf-${e.uid}-${j}" type="file" accept="image/*" data-f="kimg" data-i="${j}" hidden></label><button class="btn-ghost" type="button" data-act="rmkit" data-i="${j}" aria-label="Remover item ${j+1} do kit">Remover</button></div>`).join('')}
+            ${(e.kit||[]).length<4?`<div><button class="btn-ghost" type="button" data-act="addkit">Adicionar item ao kit</button></div>`:''}
           </div>
           <div class="photo-row">
             <label class="btn-ghost" style="display:inline-block;cursor:pointer">Trocar foto<input id="eq-p-${e.uid}" type="file" accept="image/*" data-f="photo" hidden></label>
@@ -347,7 +352,8 @@ function renderEqs(){
 
 $('eqList').addEventListener('change', ev => {
   const box=ev.target.closest('.eq'); if(!box) return; const e=eqs.find(x=>x.uid==box.dataset.uid); const f=ev.target.dataset.f;
-  if(f==='id'){ const n=newEq(ev.target.value==='__custom'?'':ev.target.value); Object.assign(e,{id:ev.target.value,nome:n.nome,desc:n.desc,specs:n.specs,photo:null,dif:n.dif,indicado:n.indicado,parts:n.parts}); renderEqs(); save(); return; }
+  if(f==='id'){ const n=newEq(ev.target.value==='__custom'?'':ev.target.value); Object.assign(e,{id:ev.target.value,nome:n.nome,desc:n.desc,specs:n.specs,photo:null,dif:n.dif,indicado:n.indicado,parts:n.parts,kit:n.kit}); renderEqs(); save(); return; }
+  if(f==='kimg'){ const file=ev.target.files[0], k=(e.kit||[])[+ev.target.dataset.i]; if(!file||!k) return; toJpeg(file).then(url=>{ k.img=url; renderEqs(); save(); }).catch(()=>status('Não foi possível ler essa imagem. Use JPG ou PNG.','err')); return; }
   if(f==='part'){ const file=ev.target.files[0]; if(!file) return; toJpeg(file).then(url=>{ (e.parts=e.parts||[]).push({img:url,cap:''}); renderEqs(); save(); }).catch(()=>status('Não foi possível ler essa imagem. Use JPG ou PNG.','err')); return; }
   if(f==='photo'){ const file=ev.target.files[0]; if(!file) return; toJpeg(file).then(url=>{e.photo=url; renderEqs(); save();}).catch(()=>status('Não foi possível ler essa imagem. Use JPG ou PNG.','err')); return; }
   if(f==='valor'){ const v=parseBRL(ev.target.value); e.valor = v? v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : ''; ev.target.value=e.valor; }
@@ -357,13 +363,16 @@ $('eqList').addEventListener('input', ev => {
   const box=ev.target.closest('.eq'); if(!box) return; const e=eqs.find(x=>x.uid==box.dataset.uid); const f=ev.target.dataset.f;
   if(['qtd','valor','nome','desc','specs','dif','indicado'].includes(f)){ e[f]=ev.target.value; summarize(); saveSoon(); }
   if(f==='pcap'){ const p=(e.parts||[])[+ev.target.dataset.i]; if(p){ p.cap=ev.target.value; saveSoon(); } }
+  if(f==='kcap'){ const k=(e.kit||[])[+ev.target.dataset.i]; if(k){ k.cap=ev.target.value; summarize(); saveSoon(); } }
 });
 $('eqList').addEventListener('click', ev => {
   const b=ev.target.closest('button[data-act]'); if(!b) return; const box=b.closest('.eq'); const e=eqs.find(x=>x.uid==box.dataset.uid);
   if(b.dataset.act==='rm'){ eqs=eqs.filter(x=>x!==e); }
   if(b.dataset.act==='rmphoto'){ e.photo=null; }
-  if(b.dataset.act==='reset'){ const n=newEq(e.id); Object.assign(e,{nome:n.nome,desc:n.desc,specs:n.specs,dif:n.dif,indicado:n.indicado,parts:n.parts}); }
+  if(b.dataset.act==='reset'){ const n=newEq(e.id); Object.assign(e,{nome:n.nome,desc:n.desc,specs:n.specs,dif:n.dif,indicado:n.indicado,parts:n.parts,kit:n.kit}); }
   if(b.dataset.act==='rmpart'){ (e.parts||[]).splice(+b.dataset.i,1); }
+  if(b.dataset.act==='rmkit'){ (e.kit||[]).splice(+b.dataset.i,1); }
+  if(b.dataset.act==='addkit'){ (e.kit=e.kit||[]).push({img:'',cap:''}); renderEqs(); save(); const ki=$(`eq-kc-${e.uid}-${e.kit.length-1}`); ki&&ki.focus(); return; }
   renderEqs(); save();
 });
 $('btnAdd').addEventListener('click', ()=>{ eqs.push(newEq('')); renderEqs(); save(); const s=document.querySelector(`#eq-sel-${eqs[eqs.length-1].uid}`); s&&s.focus(); });
@@ -384,7 +393,7 @@ function summarize(){
 
 // ---------- state ----------
 function collect(){ const o={}; FIELDS_DOC.forEach(k=>o[k]=$(k).value); o.cond={}; FIELDS_COND.forEach(k=>o.cond[k]=$(k).value); o.eqs=eqs; return o; }
-function apply(st){ FIELDS_DOC.forEach(k=>$(k).value=st[k]||''); FIELDS_COND.forEach(k=>$(k).value=(st.cond&&st.cond[k]!=null)?st.cond[k]:DEF_COND[k]); eqs=(st.eqs||[]).map(e=>({...(e.dif===undefined?tecOf(catItem(e.id)):{}),...e,uid:uidSeq++})); $('exampleBanner').hidden=!st.example; renderEqs(); }
+function apply(st){ FIELDS_DOC.forEach(k=>$(k).value=st[k]||''); FIELDS_COND.forEach(k=>$(k).value=(st.cond&&st.cond[k]!=null)?st.cond[k]:DEF_COND[k]); eqs=(st.eqs||[]).map(e=>({...(e.dif===undefined?tecOf(catItem(e.id)):{}),...(e.kit===undefined?{kit:tecOf(catItem(e.id)).kit}:{}),...e,uid:uidSeq++})); $('exampleBanner').hidden=!st.example; renderEqs(); }
 let isExample=false, tSave=null;
 function save(){ const st=collect(); st.example=isExample; store.set(LS,st); const c={}; FIELDS_CONT.forEach(k=>c[k]=$(k).value); store.set(LS_CONT,c); }
 function saveSoon(){ clearTimeout(tSave); tSave=setTimeout(save,400); }
@@ -424,6 +433,7 @@ async function build(st, pptx){
   const valid=st.eqs.filter(e=>e.nome);
   const photos=await Promise.all(valid.map(e=>{ const s=photoSrc(e); return s?loadImg(s).catch(()=>null):Promise.resolve(null); }));
   const parts=await Promise.all(valid.map(e=>Promise.all((e.parts||[]).slice(0,4).map(p=>loadImg(p.img.startsWith('data:')?p.img:asset(p.img)).catch(()=>null)))));
+  const kits=await Promise.all(valid.map(e=>Promise.all(kitOf(e).map(k=>k.img?loadImg(k.img.startsWith('data:')?k.img:asset(k.img)).catch(()=>null):Promise.resolve(null)))));
   let page=1;
 
   // Capa
@@ -487,9 +497,9 @@ async function build(st, pptx){
       s.addTable(specs.map((r,j)=>[{text:r[0],options:{color:'4A4A4A',fill:{color:j%2?'FFFFFF':C.lightRow}}},{text:r[1],options:{color:C.valRed,fill:{color:j%2?'FFFFFF':C.lightRow}}}]),
         {x:0.8,y:1.85,w:5.4,colW:[2.5,2.9],rowH:rh,fontFace:FONT,fontSize:fz,valign:'middle',border:{type:'solid',pt:1.5,color:'FFFFFF'},margin:[2,10,2,12]}); }
     if(img){ s.addShape(pptx.ShapeType.rect,{x:6.5,y:1.35,w:3.0,h:3.55,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}}); s.addImage(fit(img,6.65,1.5,2.7,3.25)); }
-    if(hasDet(e)) detailSlide(e,n,img,parts[i]);
+    if(hasDet(e)) detailSlide(e,n,img,parts[i],kits[i]);
   });
-  function detailSlide(e,n,img,pimgs){
+  function detailSlide(e,n,img,pimgs,kimgs){
     const s=frame(pptx,logo,st.doc,page++); title(s,`${n}.3 ${e.nome}`);
     s.addText('DETALHES CONSTRUTIVOS',{x:0.8,y:1.38,w:5,h:0.35,fontFace:FONT,fontSize:15,bold:true,color:'7A7A7A',margin:0});
     const items=String(e.dif||'').split('\n').map(t=>t.trim()).filter(Boolean);
@@ -504,12 +514,21 @@ async function build(st, pptx){
     // fotos de detalhe (ou a foto do equipamento)
     let tiles=(e.parts||[]).map((p,j)=>[pimgs[j],p.cap]).filter(t=>t[0]).slice(0,4);
     if(!tiles.length && img) tiles=[[img,'']];
-    const X=6.1, Y=1.35, W=3.45, H=3.75, g=0.12, two=tiles.length>2;
+    const kit=kitOf(e), X=6.1, Y=1.35, W=3.45, H=kit.length?1.95:3.75, g=0.12, two=tiles.length>2;
     const cols=two?2:1, rowsN=two?2:Math.max(1,tiles.length), tw=(W-g*(cols-1))/cols, th=(H-g*(rowsN-1))/rowsN;
     tiles.forEach(([im,cap],j)=>{ const x=X+(j%cols)*(tw+g), y=Y+Math.floor(j/cols)*(th+g), ch=cap?0.26:0, w=(tiles.length===3&&j===2)?W:tw;
       s.addShape(pptx.ShapeType.rect,{x,y,w,h:th,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}});
       s.addImage(fit(im,x+0.08,y+0.08,w-0.16,th-0.16-ch));
       if(cap) s.addText(cap,{x:x+0.06,y:y+th-ch-0.04,w:w-0.12,h:ch,fontFace:FONT,fontSize:7.5,bold:true,color:'4A4A4A',align:'center',valign:'middle',margin:0}); });
+    // kit de acessórios que acompanha a máquina
+    if(kit.length){ const ky=Y+H+0.1;
+      s.addText('KIT DE ACESSÓRIOS INCLUSOS',{x:X,y:ky,w:W,h:0.26,fontFace:FONT,fontSize:10.5,bold:true,color:C.dark,valign:'middle',margin:0});
+      s.addShape(pptx.ShapeType.rect,{x:X,y:ky+0.28,w:W,h:0.03,fill:{color:C.red},line:{color:C.red,width:0}});
+      const ty=ky+0.4, tH=5.1-ty, kg=0.1, kw=(W-kg*(kit.length-1))/kit.length;
+      kit.forEach((k,j)=>{ const x=X+j*(kw+kg), im=kimgs[j], cap=String(k.cap||'').trim();
+        if(im){ s.addImage(fit(im,x+0.05,ty,kw-0.1,tH-0.4)); if(cap) s.addText(cap,{x,y:5.1-0.36,w:kw,h:0.36,fontFace:FONT,fontSize:kit.length>3?7.5:8,bold:true,color:'333333',align:'center',valign:'middle',margin:0}); }
+        else { s.addShape(pptx.ShapeType.rect,{x,y:ty,w:kw,h:tH,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}});
+          s.addText(cap,{x:x+0.08,y:ty,w:kw-0.16,h:tH,fontFace:FONT,fontSize:kit.length>2?7.5:9,bold:true,color:'333333',align:'center',valign:'middle',margin:0}); } }); }
   }
   const nInv=valid.length+1;
   // Investimento
