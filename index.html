@@ -78,6 +78,7 @@ legend{font-family:var(--display);font-weight:700;font-size:13px;padding:0 4px}
 .gate form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:14px;width:100%;max-width:360px;box-sizing:border-box}
 .gate h1{font-size:20px}
 .gate .err{color:var(--red-ink);font-size:12.5px;margin:0;min-height:1.2em}
+[hidden]{display:none!important}
 .secondary{width:100%;border:1px solid var(--red);background:var(--surface);color:var(--red-ink);font-family:var(--display);font-weight:700;font-size:14px;padding:11px 14px}
 .secondary:hover{background:var(--red-soft)} .secondary:disabled{opacity:.5;cursor:not-allowed}
 /* Preview window: slides rendered from the same build() calls, 10in x 5.625in, sized with container units */
@@ -237,7 +238,7 @@ legend{font-family:var(--display);font-weight:700;font-size:13px;padding:0 4px}
 (() => {
   const HASH = '4a4d3074aae48f5a1b4a2e4565e580c6a34a34e552d70c97d063df4935626280', KEY = 'caf-prop-ind-auth';
   const gate = document.getElementById('gate'), app = document.getElementById('app');
-  const open = () => { gate.hidden = true; app.hidden = false; };
+  const open = () => { gate.hidden = true; app.hidden = false; window.scrollTo(0, 0); };
   try { if (localStorage.getItem(KEY) === HASH) open(); } catch (e) {}
   const sha = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.normalize('NFC'))))).map(b => b.toString(16).padStart(2, '0')).join('');
   document.getElementById('gateForm').addEventListener('submit', async ev => {
