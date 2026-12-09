@@ -239,14 +239,14 @@ legend{font-family:var(--display);font-weight:700;font-size:13px;padding:0 4px}
   const HASH = '4a4d3074aae48f5a1b4a2e4565e580c6a34a34e552d70c97d063df4935626280', KEY = 'caf-prop-ind-auth';
   const gate = document.getElementById('gate'), app = document.getElementById('app');
   const open = () => { gate.hidden = true; app.hidden = false; window.scrollTo(0, 0); };
-  try { if (localStorage.getItem(KEY) === HASH) open(); } catch (e) {}
+  try { localStorage.removeItem(KEY); } catch (e) {} // senha pedida sempre; apaga o acesso lembrado de versões antigas
   const sha = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.normalize('NFC'))))).map(b => b.toString(16).padStart(2, '0')).join('');
   document.getElementById('gateForm').addEventListener('submit', async ev => {
     ev.preventDefault();
     const pw = document.getElementById('gatePw'), err = document.getElementById('gateErr');
     let h = '';
     try { h = await sha(pw.value.trim()); } catch (e) { err.textContent = 'Este navegador não conseguiu verificar a senha.'; return; }
-    if (h === HASH) { try { localStorage.setItem(KEY, HASH); } catch (e) {} open(); }
+    if (h === HASH) { pw.value = ''; open(); }
     else { err.textContent = 'Senha incorreta. Tente de novo.'; pw.select(); }
   });
 })();
