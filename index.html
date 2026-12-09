@@ -1,0 +1,644 @@
+<title>Proposta Linha Industrial CAF</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one form column of numbered steps + a sticky summary rail on the right (stacks on phones). */
+:root{
+  --bg:#f6f6f7; --surface:#ffffff; --surface-2:#f1f1f3; --fg:#17181b; --muted:#5d6068; --line:#dfe0e4;
+  --red:#d7141a; --red-ink:#a3101a; --red-soft:#fdeeee; --ok:#1d7a46;
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141518; --surface:#1d1e22; --surface-2:#26272c; --fg:#ececef; --muted:#a2a5ae; --line:#34363c;
+  --red:#ff4a4f; --red-ink:#ff8a8d; --red-soft:#3a1d1f; --ok:#5fd18f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141518; --surface:#1d1e22; --surface-2:#26272c; --fg:#ececef; --muted:#a2a5ae; --line:#34363c;
+  --red:#ff4a4f; --red-ink:#ff8a8d; --red-soft:#3a1d1f; --ok:#5fd18f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,30px);margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px;min-width:0}
+.stack{display:grid;gap:18px;min-width:0}
+.step{display:flex;align-items:baseline;gap:10px}
+.step b{font-family:var(--display);font-size:12px;color:var(--red);letter-spacing:.08em}
+.step h2{font-family:var(--display);font-size:16px;font-weight:700;margin:0}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--fg)}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:9px 10px;width:100%;box-sizing:border-box;min-width:0}
+textarea{resize:vertical;line-height:1.4}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.req::after{content:" *";color:var(--red)}
+button{font:inherit;cursor:pointer;border-radius:7px}
+.btn{border:1px solid var(--red);color:var(--red-ink);background:var(--surface);padding:7px 12px;font-weight:600;font-size:13px}
+.btn:hover{background:var(--red-soft)}
+.btn-ghost{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:6px 10px;font-size:12.5px}
+.btn-ghost:hover{color:var(--fg)}
+.primary{width:100%;border:0;background:var(--red);color:#fff;font-family:var(--display);font-weight:700;font-size:15px;padding:13px 14px}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.eq{border:1px solid var(--line);border-radius:9px;padding:12px;display:grid;gap:10px;background:var(--surface)}
+.eq-top{display:grid;grid-template-columns:28px 64px minmax(0,1fr) 84px 150px auto;gap:10px;align-items:end}
+@media (max-width:700px){.eq-top{grid-template-columns:28px 56px minmax(0,1fr)}.eq-top .q,.eq-top .v{grid-column:span 1}.eq-top .x{grid-column:3;justify-self:end}}
+.num{font-family:var(--display);font-weight:800;color:var(--red);font-size:15px;align-self:center}
+.thumb{width:64px;height:64px;border-radius:7px;background:#fff;border:1px solid var(--line);object-fit:contain;align-self:center}
+details.edit summary{cursor:pointer;color:var(--muted);font-size:12.5px;font-weight:600;list-style:none}
+details.edit summary::before{content:"▸ ";} details.edit[open] summary::before{content:"▾ ";}
+details.edit .inner{display:grid;gap:10px;margin-top:10px}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.money{font-variant-numeric:tabular-nums}
+.banner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--red-soft);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-size:13px}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px}
+.rail .card{gap:10px}
+.rail h3{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0;color:var(--muted)}
+.slides{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.slides li{display:flex;gap:8px}
+.slides li span:first-child{color:var(--muted);font-variant-numeric:tabular-nums;min-width:22px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.tot strong{font-family:var(--display);font-size:22px;color:var(--red-ink)}
+.items{font-size:13px;display:grid;gap:4px}
+.items div{display:flex;justify-content:space-between;gap:8px}
+.items div span:last-child{white-space:nowrap}
+.status{font-size:12.5px;min-height:1.2em;margin:0}
+.status.err{color:var(--red-ink)} .status.ok{color:var(--ok)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+fieldset{border:1px solid var(--line);border-radius:9px;padding:12px;margin:0;display:grid;gap:10px;min-width:0}
+legend{font-family:var(--display);font-weight:700;font-size:13px;padding:0 4px}
+.photo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.gate{min-height:70vh;display:grid;place-items:center;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.gate form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:14px;width:100%;max-width:360px;box-sizing:border-box}
+.gate h1{font-size:20px}
+.gate .err{color:var(--red-ink);font-size:12.5px;margin:0;min-height:1.2em}
+.secondary{width:100%;border:1px solid var(--red);background:var(--surface);color:var(--red-ink);font-family:var(--display);font-weight:700;font-size:14px;padding:11px 14px}
+.secondary:hover{background:var(--red-soft)} .secondary:disabled{opacity:.5;cursor:not-allowed}
+/* Preview window: slides rendered from the same build() calls, 10in x 5.625in, sized with container units */
+.pv{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.72);display:flex;flex-direction:column}
+.pv[hidden]{display:none}
+.pv-bar{background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.pv-bar h2{font-family:var(--display);font-size:15px;margin:0;flex:1 1 200px}
+.pv-bar .btn,.pv-bar .btn-ghost{padding:8px 12px}
+.pv-bar a.btn{text-decoration:none}
+.pv-msg{width:100%;font-size:12.5px;margin:0;color:var(--muted)}
+.pv-msg.err{color:var(--red-ink)} .pv-msg.ok{color:var(--ok)}
+.pv-body{overflow:auto;flex:1;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.sl{flex-shrink:0;width:min(100%,1000px);aspect-ratio:10/5.625;background:#fff;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 2px 14px rgba(0,0,0,.35);color:#111;font-family:"Montserrat",Arial,sans-serif}
+.sl > *{position:absolute;box-sizing:border-box}
+.sl .tx{display:flex;flex-direction:column;overflow:visible;white-space:normal;word-wrap:break-word}
+.sl .tx p{margin:0}
+.sl table{border-collapse:collapse;table-layout:fixed}
+.sl td{overflow:hidden;word-wrap:break-word}
+.sl img{object-fit:contain}
+.pv-n{color:#ddd;font-size:12px;margin:-12px 0 0;width:min(100%,1000px)}
+@media print{
+  @page{size:10in 5.625in;margin:0}
+  body{background:#fff!important}
+  body > *:not(.pv){display:none!important}
+  .pv{position:static;background:none;display:block}
+  .pv-bar,.pv-n{display:none!important}
+  .pv-body{display:block;padding:0;overflow:visible}
+  html,body{margin:0!important;padding:0!important}
+  .sl:nth-last-child(2){break-after:auto;page-break-after:auto}
+  .sl{width:10in;height:5.6in;aspect-ratio:auto;box-shadow:none;break-inside:avoid;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<div class="gate" id="gate">
+  <form id="gateForm" autocomplete="off">
+    <h1>Proposta Linha Industrial</h1>
+    <label for="gatePw">Senha de acesso<input id="gatePw" type="password" autocomplete="current-password" autofocus></label>
+    <p class="err" id="gateErr" role="alert"></p>
+    <button class="primary" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <h1>Proposta Técnico-Comercial · Linha Industrial</h1>
+  <p class="lede">Preencha o cliente, os equipamentos e os valores. A página monta o PowerPoint no modelo da CAF: capa, descrição e ficha técnica de cada equipamento, investimento, condições comerciais e contatos.</p>
+
+  <div class="banner" id="exampleBanner" hidden>
+    <span><strong>Exemplo preenchido</strong> com os dados da proposta 7516 (L. M. NEFFA). Ajuste os campos ou comece do zero.</span>
+    <button class="btn" id="btnNew" type="button">Começar proposta nova</button>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <form class="stack" id="form" autocomplete="off">
+      <section class="card">
+        <div class="step"><b>01</b><h2>Documento e cliente</h2></div>
+        <div class="row">
+          <label><span class="req">Nº do documento</span><input id="doc" placeholder="ex: 7516" inputmode="numeric"></label>
+          <label><span class="req">Data</span><input id="data" type="date"></label>
+          <label>Validade da proposta<input id="validade" type="date"></label>
+        </div>
+        <div class="row">
+          <label style="grid-column:span 2"><span class="req">Nome do cliente</span><input id="cliente" placeholder="ex: Frigorífico ACME Ltda"></label>
+          <label>Responsável no cliente<input id="responsavel" placeholder="ex: Cristiane"></label>
+        </div>
+        <div class="row">
+          <label>CNPJ do cliente <small>(opcional)</small><input id="clienteCnpj" placeholder="00.000.000/0000-00"></label>
+          <label>Cidade/UF <small>(opcional)</small><input id="clienteCidade" placeholder="ex: Rio Claro/SP"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="head-row">
+          <div class="step"><b>02</b><h2>Equipamentos</h2></div>
+          <button class="btn" type="button" id="btnAdd">+ Adicionar equipamento</button>
+        </div>
+        <p class="hint">Cada equipamento gera 2 slides (descrição e ficha técnica). Os textos vêm do catálogo; abra "Editar textos e ficha" para ajustar só nesta proposta.</p>
+        <div id="eqList" class="stack" style="gap:10px"></div>
+      </section>
+
+      <section class="card">
+        <div class="step"><b>03</b><h2>Condições comerciais</h2></div>
+        <div class="row">
+          <label>Modalidade de transporte<input id="cTransporte" list="fretes"></label>
+          <label>Prazo de entrega<input id="cPrazo"></label>
+          <label>Condição de pagamento<input id="cPagamento"></label>
+        </div>
+        <datalist id="fretes"><option value="FOB - frete por conta do destinatário."><option value="CIF - frete por conta da CAF Máquinas."></datalist>
+        <details class="edit"><summary>Garantia, instalação, escopo e aceite</summary>
+          <div class="inner">
+            <label>Garantia<textarea id="cGarantia" rows="2"></textarea></label>
+            <label>Instalação e infraestrutura<textarea id="cInstalacao" rows="3"></textarea></label>
+            <label>Escopo<textarea id="cEscopo" rows="3"></textarea></label>
+            <label>Aceite<textarea id="cAceite" rows="2"></textarea></label>
+            <label>Observação abaixo do título do Investimento<textarea id="cObsInvest" rows="2"></textarea></label>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="step"><b>04</b><h2>Contatos da CAF</h2></div>
+        <p class="hint">Ficam salvos neste navegador para as próximas propostas.</p>
+        <div class="two">
+          <fieldset><legend>Comercial</legend>
+            <label>Nome<input id="vNome"></label>
+            <label>Cargo<input id="vCargo"></label>
+            <label>Telefone<input id="vTel"></label>
+            <label>E-mail<input id="vEmail" type="email"></label>
+          </fieldset>
+          <fieldset><legend>Técnico <small style="font-weight:400">(opcional)</small></legend>
+            <label>Nome<input id="tNome"></label>
+            <label>Cargo<input id="tCargo"></label>
+            <label>Telefone<input id="tTel"></label>
+            <label>E-mail<input id="tEmail" type="email"></label>
+          </fieldset>
+        </div>
+        <details class="edit"><summary>Fornecedor (capa) e agradecimento</summary>
+          <div class="inner row">
+            <label>Razão social<input id="fNome"></label>
+            <label>Agradecimento do último slide<input id="obrigado"></label>
+            <label>CNPJ<input id="fCnpj"></label>
+          </div>
+        </details>
+      </section>
+    </form>
+
+    <aside class="rail">
+      <div class="card">
+        <h3>Resumo</h3>
+        <div class="items" id="sumItems"></div>
+        <div class="tot"><span>Total</span><strong class="money" id="sumTotal">R$ 0,00</strong></div>
+      </div>
+      <div class="card">
+        <h3>Slides gerados</h3>
+        <ol class="slides" id="sumSlides"></ol>
+      </div>
+      <button class="primary" id="btnGen" type="button">Gerar PowerPoint</button>
+      <button class="secondary" id="btnView" type="button">Visualizar apresentação</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+</div>
+
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="pv-bar">
+    <h2 id="pvTitle">Visualizar apresentação</h2>
+    <button class="btn" id="pvPptx" type="button">Baixar PowerPoint</button>
+    <a class="btn" id="pvLink" href="#" hidden title="Botão direito → Salvar link como…">PowerPoint (.pptx)</a>
+    <button class="btn" id="pvPdf" type="button">Baixar PDF</button>
+    <a class="btn" id="pvPdfLink" href="#" hidden>Link direto do PDF</a>
+    <button class="btn-ghost" id="pvClose" type="button">Fechar</button>
+    <p class="pv-msg" id="pvMsg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="pv-body" id="pvBody"></div>
+</div>
+
+<script>
+(() => {
+  const HASH = '4a4d3074aae48f5a1b4a2e4565e580c6a34a34e552d70c97d063df4935626280', KEY = 'caf-prop-ind-auth';
+  const gate = document.getElementById('gate'), app = document.getElementById('app');
+  const open = () => { gate.hidden = true; app.hidden = false; };
+  try { if (localStorage.getItem(KEY) === HASH) open(); } catch (e) {}
+  const sha = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.normalize('NFC'))))).map(b => b.toString(16).padStart(2, '0')).join('');
+  document.getElementById('gateForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const pw = document.getElementById('gatePw'), err = document.getElementById('gateErr');
+    let h = '';
+    try { h = await sha(pw.value.trim()); } catch (e) { err.textContent = 'Este navegador não conseguiu verificar a senha.'; return; }
+    if (h === HASH) { try { localStorage.setItem(KEY, HASH); } catch (e) {} open(); }
+    else { err.textContent = 'Senha incorreta. Tente de novo.'; pw.select(); }
+  });
+})();
+</script>
+<script src="pptxgen.bundle.js"></script>
+<script src="html2canvas.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const LS = 'caf-prop-ind-v1', LS_CONT = 'caf-prop-ind-contatos-v1';
+const store = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}} };
+let CATALOG = [];
+const brl = n => (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const parseBRL = s => { if(typeof s==='number') return s; s=String(s||'').replace(/[^\d,.-]/g,''); if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.'); return parseFloat(s)||0; };
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const addDays = (iso,n) => { const d=new Date(iso+'T12:00:00'); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const fmtDate = iso => iso ? iso.split('-').reverse().join('/') : '';
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DEF_COND = {
+  cTransporte:'FOB - frete por conta do destinatário.', cPrazo:'Até 90 dias', cPagamento:'A combinar.',
+  cGarantia:'Conforme política comercial CAF e condições formalizadas no pedido de venda.',
+  cInstalacao:'Obras civis, pontos elétricos, aterramento, ar comprimido, movimentação interna e adequações do local são de responsabilidade do cliente, salvo contratação expressa.',
+  cEscopo:'Itens não descritos na relação comercial não estão incluídos. Capacidades podem variar conforme produto, temperatura, granulometria, ferramental e regularidade da alimentação.',
+  cAceite:'A proposta será considerada aceita após assinatura, emissão do pedido e validação cadastral/comercial pela CAF Máquinas.',
+  cObsInvest:'Valores finais conforme definição comercial da CAF Máquinas. Acessórios e componentes estão consolidados nos respectivos conjuntos.'
+};
+const DEF_CONT = { vNome:'Daniele Pereira', vCargo:'Consultora Comercial', vTel:'(19) 99198-0527', vEmail:'daniele.aparecida@cafmaquinas.com.br',
+  tNome:'José Carlos Duarte', tCargo:'Consultor Técnico', tTel:'(19) 99604-4853', tEmail:'jose.duarte@cafmaquinas.com.br',
+  fNome:'CAF Máquinas Indústria Ltda.', fCnpj:'00.320.017/0004-79', obrigado:'Obrigada!' };
+const FIELDS_DOC = ['doc','data','validade','cliente','responsavel','clienteCnpj','clienteCidade'];
+const FIELDS_COND = Object.keys(DEF_COND), FIELDS_CONT = Object.keys(DEF_CONT);
+
+let eqs = []; // {uid, id, qtd, valor, nome, desc(text), specs(text), photo(dataURL|null)}
+let uidSeq = 1;
+
+function catItem(id){ return CATALOG.find(c=>c.id===id); }
+function newEq(id){
+  const c = catItem(id);
+  return { uid:uidSeq++, id:id||'', qtd:1, valor:'', nome:c?c.nome:'', desc:c?c.desc.join('\n\n'):'', specs:c?c.specs.map(s=>s.join(': ')).join('\n'):'', photo:null };
+}
+
+function exampleState(){
+  const ids=[['caf130',178000],['esteira1600',88500],['rosca1800',120400],['caf300',6500],['e30',null],['carro',179000]];
+  return { doc:'7516', data:'2026-11-13', validade:'2026-12-13', cliente:'L. M. NEFFA COMERCIAL EXPORTADORA', responsavel:'Cristiane', clienteCnpj:'', clienteCidade:'',
+    eqs: ids.map(([id,v])=>Object.assign(newEq(id),{valor: v==null?'':v.toLocaleString('pt-BR',{minimumFractionDigits:2})})), cond:{...DEF_COND}, example:true };
+}
+
+function optionsHTML(sel){
+  const fams = [...new Set(CATALOG.map(c=>c.familia))];
+  return '<option value="">— selecione —</option>' + fams.map(f=>`<optgroup label="${esc(f)}">`+CATALOG.filter(c=>c.familia===f).map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.nome)}</option>`).join('')+'</optgroup>').join('') + `<option value="__custom"${sel==='__custom'?' selected':''}>Outro equipamento (preencher manualmente)</option>`;
+}
+function photoSrc(e){ if(e.photo) return e.photo; if(e.id && e.id!=='__custom') return 'img/'+e.id+'.jpg'; return ''; }
+
+function renderEqs(){
+  const list=$('eqList'); list.textContent='';
+  eqs.forEach((e,i)=>{
+    const d=document.createElement('div'); d.className='eq'; d.dataset.uid=e.uid;
+    const src=photoSrc(e);
+    d.innerHTML = `
+      <div class="eq-top">
+        <span class="num">${i+1}.</span>
+        ${src?`<img class="thumb" alt="" src="${esc(src)}">`:'<div class="thumb"></div>'}
+        <label>Equipamento<select id="eq-sel-${e.uid}" data-f="id">${optionsHTML(e.id)}</select></label>
+        <label class="q">Qtd.<input id="eq-q-${e.uid}" data-f="qtd" type="number" min="1" step="1" value="${esc(e.qtd)}"></label>
+        <label class="v">Valor unitário (R$)<input id="eq-v-${e.uid}" data-f="valor" class="money" inputmode="decimal" placeholder="0,00" value="${esc(e.valor)}"></label>
+        <button class="btn-ghost x" type="button" data-act="rm" aria-label="Remover equipamento ${i+1}">Remover</button>
+      </div>
+      <details class="edit"${e.id==='__custom'?' open':''}><summary>Editar textos e ficha</summary>
+        <div class="inner">
+          <label>Nome no slide<input id="eq-n-${e.uid}" data-f="nome" value="${esc(e.nome)}"></label>
+          <label>Descrição <small>— parágrafos separados por linha em branco; **texto** sai em negrito</small><textarea id="eq-d-${e.uid}" data-f="desc" rows="7">${esc(e.desc)}</textarea></label>
+          <label>Ficha técnica <small>— uma linha por item, no formato "Campo: valor"</small><textarea id="eq-s-${e.uid}" data-f="specs" rows="6">${esc(e.specs)}</textarea></label>
+          <div class="photo-row">
+            <label class="btn-ghost" style="display:inline-block;cursor:pointer">Trocar foto<input id="eq-p-${e.uid}" type="file" accept="image/*" data-f="photo" hidden></label>
+            ${e.photo?'<button class="btn-ghost" type="button" data-act="rmphoto">Voltar à foto do catálogo</button>':''}
+            <button class="btn-ghost" type="button" data-act="reset"${e.id&&e.id!=='__custom'?'':' hidden'}>Restaurar textos do catálogo</button>
+          </div>
+        </div>
+      </details>`;
+    list.appendChild(d);
+  });
+  summarize();
+}
+
+$('eqList').addEventListener('change', ev => {
+  const box=ev.target.closest('.eq'); if(!box) return; const e=eqs.find(x=>x.uid==box.dataset.uid); const f=ev.target.dataset.f;
+  if(f==='id'){ const n=newEq(ev.target.value==='__custom'?'':ev.target.value); Object.assign(e,{id:ev.target.value,nome:n.nome,desc:n.desc,specs:n.specs,photo:null}); renderEqs(); save(); return; }
+  if(f==='photo'){ const file=ev.target.files[0]; if(!file) return; toJpeg(file).then(url=>{e.photo=url; renderEqs(); save();}).catch(()=>status('Não foi possível ler essa imagem. Use JPG ou PNG.','err')); return; }
+  if(f==='valor'){ const v=parseBRL(ev.target.value); e.valor = v? v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : ''; ev.target.value=e.valor; }
+  summarize(); save();
+});
+$('eqList').addEventListener('input', ev => {
+  const box=ev.target.closest('.eq'); if(!box) return; const e=eqs.find(x=>x.uid==box.dataset.uid); const f=ev.target.dataset.f;
+  if(['qtd','valor','nome','desc','specs'].includes(f)){ e[f]=ev.target.value; summarize(); saveSoon(); }
+});
+$('eqList').addEventListener('click', ev => {
+  const b=ev.target.closest('button[data-act]'); if(!b) return; const box=b.closest('.eq'); const e=eqs.find(x=>x.uid==box.dataset.uid);
+  if(b.dataset.act==='rm'){ eqs=eqs.filter(x=>x!==e); }
+  if(b.dataset.act==='rmphoto'){ e.photo=null; }
+  if(b.dataset.act==='reset'){ const n=newEq(e.id); Object.assign(e,{nome:n.nome,desc:n.desc,specs:n.specs}); }
+  renderEqs(); save();
+});
+$('btnAdd').addEventListener('click', ()=>{ eqs.push(newEq('')); renderEqs(); save(); const s=document.querySelector(`#eq-sel-${eqs[eqs.length-1].uid}`); s&&s.focus(); });
+
+function toJpeg(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onerror=rej; r.onload=()=>{ const im=new Image(); im.onerror=rej; im.onload=()=>{ const k=Math.min(1,1200/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.88)); }; im.src=r.result; }; r.readAsDataURL(file); }); }
+
+function lineTotal(e){ return (parseInt(e.qtd)||0)*parseBRL(e.valor); }
+function summarize(){
+  const valid=eqs.filter(e=>e.nome);
+  const items=$('sumItems'); items.textContent='';
+  if(!valid.length){ const p=document.createElement('div'); p.style.color='var(--muted)'; p.textContent='Nenhum equipamento adicionado.'; items.appendChild(p); }
+  valid.forEach((e,i)=>{ const d=document.createElement('div'); const a=document.createElement('span'); a.textContent=`${i+1}. ${(parseInt(e.qtd)||1)>1? e.qtd+'× ':''}${e.nome}`; const b=document.createElement('span'); b.className='money'; b.textContent=parseBRL(e.valor)?brl(lineTotal(e)):'sem valor'; if(!parseBRL(e.valor)) b.style.color='var(--red-ink)'; d.append(a,b); items.appendChild(d); });
+  $('sumTotal').textContent=brl(valid.reduce((s,e)=>s+lineTotal(e),0));
+  const sl=['Capa']; valid.forEach((e,i)=>{ sl.push(`${i+1}.1 ${e.nome}`); sl.push(`${i+1}.2 Ficha técnica`); });
+  sl.push(`${valid.length+1}. Investimento`, `${valid.length+2}. Condições comerciais`, 'Contatos');
+  const ol=$('sumSlides'); ol.textContent=''; sl.forEach((t,i)=>{ const li=document.createElement('li'); const n=document.createElement('span'); n.textContent=i+1; const s=document.createElement('span'); s.textContent=t; li.append(n,s); ol.appendChild(li); });
+}
+
+// ---------- state ----------
+function collect(){ const o={}; FIELDS_DOC.forEach(k=>o[k]=$(k).value); o.cond={}; FIELDS_COND.forEach(k=>o.cond[k]=$(k).value); o.eqs=eqs; return o; }
+function apply(st){ FIELDS_DOC.forEach(k=>$(k).value=st[k]||''); FIELDS_COND.forEach(k=>$(k).value=(st.cond&&st.cond[k]!=null)?st.cond[k]:DEF_COND[k]); eqs=(st.eqs||[]).map(e=>({...e,uid:uidSeq++})); $('exampleBanner').hidden=!st.example; renderEqs(); }
+let isExample=false, tSave=null;
+function save(){ const st=collect(); st.example=isExample; store.set(LS,st); const c={}; FIELDS_CONT.forEach(k=>c[k]=$(k).value); store.set(LS_CONT,c); }
+function saveSoon(){ clearTimeout(tSave); tSave=setTimeout(save,400); }
+$('form').addEventListener('input', ev=>{ if(!ev.target.closest('.eq')){ if(isExample && FIELDS_DOC.includes(ev.target.id)){} saveSoon(); }});
+$('form').addEventListener('submit', ev=>ev.preventDefault());
+$('data').addEventListener('change', ()=>{ if($('data').value) $('validade').value=addDays($('data').value,30); save(); });
+$('btnNew').addEventListener('click', ()=>{ isExample=false; apply({data:todayISO(),validade:addDays(todayISO(),30),cond:{...DEF_COND},eqs:[newEq('')]}); save(); $('doc').focus(); });
+
+function status(msg,kind){ const s=$('status'); s.textContent=msg; s.className='status'+(kind?' '+kind:''); }
+
+// ---------- PPTX ----------
+const C = { red:'E30613', black:'111111', dark:'1A1A1A', gray:'6B6B6B', lightRow:'F2F2F2', lineGray:'D9D9D9', valRed:'A3101A', labelBg:'EBEBED' };
+const FONT='Montserrat';
+const FOOT='CAF Máquinas Indústria Ltda.  |  Av. 70A, 1185 - Rio Claro/SP - CEP 13506-450  |  +55 19 3536-9100  |  cafmaquinas.com.br';
+const imgCache={};
+function loadImg(src){ if(imgCache[src]) return imgCache[src]; return imgCache[src]=new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0); const png=/logo/.test(src); res({data:c.toDataURL(png?'image/png':'image/jpeg',0.9), w:im.naturalWidth, h:im.naturalHeight}); }catch(e){rej(e)} }; im.onerror=rej; im.src=src; }); }
+function fit(img, x,y,w,h){ const r=Math.min(w/img.w, h/img.h); const ww=img.w*r, hh=img.h*r; return {data:img.data, x:x+(w-ww)/2, y:y+(h-hh)/2, w:ww, h:hh}; }
+function runs(paragraphs){
+  const out=[]; paragraphs.forEach((p,pi)=>{ const parts=p.split('**'); parts.forEach((t,i)=>{ if(!t) return; out.push({text:t, options:{bold:i%2===1}}); }); if(out.length) out[out.length-1].options.breakLine = pi<paragraphs.length-1; });
+  return out;
+}
+function frame(pptx, logo, docNo, page){
+  const s=pptx.addSlide(); s.background={color:'FFFFFF'};
+  s.addImage(fit(logo, 8.45, 0.12, 1.05, 0.55));
+  s.addShape(pptx.ShapeType.line,{x:0.42,y:0.72,w:9.1,h:0,line:{color:C.lineGray,width:1}});
+  s.addShape(pptx.ShapeType.rect,{x:0,y:5.255,w:10,h:0.05,fill:{color:C.red},line:{color:C.red,width:0}});
+  s.addShape(pptx.ShapeType.rect,{x:0,y:5.305,w:10,h:0.32,fill:{color:C.black},line:{color:C.black,width:0}});
+  s.addText(FOOT,{x:0.45,y:5.305,w:7.4,h:0.32,fontFace:'Arial',fontSize:8.5,color:'FFFFFF',valign:'middle',margin:0});
+  s.addText(`Proposta ${docNo}  |  ${page}`,{x:7.6,y:5.305,w:2.0,h:0.32,fontFace:'Arial',fontSize:8.5,color:'FFFFFF',align:'right',valign:'middle',margin:0});
+  return s;
+}
+function title(s, text, y=0.88){ s.addText(text,{x:0.72,y,w:8.4,h:0.5,fontFace:FONT,fontSize:22,bold:true,color:C.dark,margin:0,valign:'middle'}); }
+
+async function build(st, pptx){
+  pptx.layout='LAYOUT_16x9'; pptx.author=$('vNome').value||'CAF Máquinas'; pptx.company='CAF Máquinas'; pptx.title=`Proposta ${st.doc} - ${st.cliente}`;
+  const logo=await loadImg('img/logo.png');
+  const valid=st.eqs.filter(e=>e.nome);
+  const photos=await Promise.all(valid.map(e=>{ const s=photoSrc(e); return s?loadImg(s).catch(()=>null):Promise.resolve(null); }));
+  let page=1;
+
+  // Capa
+  { const s=frame(pptx,logo,st.doc,page++);
+    s.addText('PROPOSTA TÉCNICO-COMERCIAL',{x:0.72,y:1.0,w:8,h:0.45,fontFace:FONT,fontSize:24,bold:true,color:C.dark,margin:0});
+    s.addText('LINHA INDUSTRIAL DE PROCESSAMENTO',{x:0.72,y:1.45,w:8,h:0.4,fontFace:FONT,fontSize:17,bold:true,color:C.red,margin:0});
+    const L=t=>({text:t,options:{bold:true,fill:{color:C.labelBg},color:C.dark}}), V=(t,b)=>({text:t||'',options:{bold:!!b,color:'333333'}});
+    const rows=[[L('DOCUMENTO'),V(st.doc),L('DATA'),V(fmtDate(st.data))],[L('FORNECEDOR'),V($('fNome').value),L('CNPJ'),V($('fCnpj').value,true)],[L('CLIENTE'),V(st.cliente,true),L('RESPONSÁVEL'),V(st.responsavel)]];
+    if(st.clienteCnpj||st.clienteCidade) rows.push([L('CNPJ CLIENTE'),V(st.clienteCnpj),L('CIDADE/UF'),V(st.clienteCidade)]);
+    s.addTable(rows,{x:0.68,y:1.98,w:8.25,colW:[1.45,2.65,1.45,2.7],rowH:0.27,fontFace:FONT,fontSize:9,valign:'middle',border:{type:'solid',pt:0.75,color:'C9CACE'},margin:[2,8,2,8]});
+    const cy=rows.length>3?3.4:3.15;
+    s.addShape(pptx.ShapeType.rect,{x:0.7,y:cy,w:8.2,h:1.65,fill:{color:'FFFFFF'},line:{color:'C9CACE',width:1}});
+    s.addShape(pptx.ShapeType.rect,{x:1.05,y:cy+0.25,w:5.1,h:1.15,fill:{color:'F2F3F5'},line:{color:'F2F3F5',width:0}});
+    s.addText([{text:'Nossa ',options:{color:C.dark}},{text:'Missão, Visão e Valores',options:{color:C.dark,bold:true,underline:{style:'sng',color:C.red}}}],{x:1.05,y:cy+0.33,w:5.1,h:0.45,fontFace:FONT,fontSize:17,align:'center',margin:0});
+    s.addText('Investimos continuamente no aprimoramento de seus processos e no desenvolvimento de novos produtos, ampliando seu portfólio de soluções e levando sua assinatura de excelência para o Brasil e o mundo.',{x:1.3,y:cy+0.8,w:4.6,h:0.5,fontFace:FONT,fontSize:7.5,color:'333333',align:'center',margin:0});
+    const p=photos.find(Boolean); if(p) s.addImage(fit(p,6.5,cy+0.12,2.2,1.41));
+  }
+  // Equipamentos
+  valid.forEach((e,i)=>{
+    const n=i+1, img=photos[i];
+    const paras=String(e.desc||'').split(/\n\s*\n/).map(t=>t.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean);
+    const len=paras.join(' ').length; const fs= len<800?12: len<1100?11: len<1450?10: 9;
+    let s=frame(pptx,logo,st.doc,page++); title(s,`${n}.1 ${e.nome}`);
+    if(paras.length) s.addText(runs(paras),{x:0.72,y:1.45,w:5.75,h:3.65,fontFace:FONT,fontSize:fs,color:'1F1F1F',align:'justify',valign:'top',paraSpaceAfter:fs*0.7,lineSpacingMultiple:1.15,margin:0});
+    if(img){ s.addShape(pptx.ShapeType.rect,{x:6.7,y:1.35,w:2.85,h:3.55,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}}); s.addImage(fit(img,6.85,1.5,2.55,3.25)); }
+    s=frame(pptx,logo,st.doc,page++); title(s,`${n}.2 ${e.nome}`);
+    s.addText('FICHA TÉCNICA',{x:0.8,y:1.38,w:4,h:0.35,fontFace:FONT,fontSize:15,bold:true,color:'7A7A7A',margin:0});
+    const specs=String(e.specs||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const k=l.indexOf(':'); return k>0?[l.slice(0,k).trim(),l.slice(k+1).trim()]:[l,'']});
+    if(specs.length){ const nr=specs.length; const rh=Math.min(0.34, 2.95/nr); const fz= nr<=8?11: nr<=11?10: nr<=14?9: 8;
+      s.addTable(specs.map((r,j)=>[{text:r[0],options:{color:'4A4A4A',fill:{color:j%2?'FFFFFF':C.lightRow}}},{text:r[1],options:{color:C.valRed,fill:{color:j%2?'FFFFFF':C.lightRow}}}]),
+        {x:0.8,y:1.85,w:5.4,colW:[2.5,2.9],rowH:rh,fontFace:FONT,fontSize:fz,valign:'middle',border:{type:'solid',pt:1.5,color:'FFFFFF'},margin:[2,10,2,12]}); }
+    if(img){ s.addShape(pptx.ShapeType.rect,{x:6.5,y:1.35,w:3.0,h:3.55,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}}); s.addImage(fit(img,6.65,1.5,2.7,3.25)); }
+  });
+  const nInv=valid.length+1;
+  // Investimento
+  { const s=frame(pptx,logo,st.doc,page++); title(s,`${nInv}. INVESTIMENTO`,0.95);
+    if(st.cond.cObsInvest) s.addText(st.cond.cObsInvest,{x:0.75,y:1.45,w:8.5,h:0.45,fontFace:FONT,fontSize:10.5,color:'333333',margin:0,valign:'top'});
+    const H=t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:'000000'},align:'center'}});
+    const rows=[[H('Item'),H('Descrição'),H('Qtd.'),H('Valor unitário'),H('Valor total')]];
+    valid.forEach((e,i)=>{ const v=parseBRL(e.valor); rows.push([{text:`${i+1}.`,options:{align:'center'}},{text:e.nome,options:{bold:true,align:'center'}},{text:String(parseInt(e.qtd)||1),options:{align:'center'}},{text:v?brl(v):'—',options:{align:'center'}},{text:v?brl(lineTotal(e)):'—',options:{bold:true,align:'center'}}]); });
+    const total=valid.reduce((a,e)=>a+lineTotal(e),0);
+    const R=(t,b)=>({text:t,options:{bold:!!b,color:'FFFFFF',fill:{color:C.red},align:'center'}});
+    rows.push([R(''),R('TOTAL',true),R(''),R(''),R(brl(total),true)]);
+    const rh=Math.min(0.3, 3.1/rows.length);
+    s.addTable(rows,{x:0.5,y:2.0,w:9.0,colW:[0.8,3.9,0.8,1.75,1.75],rowH:rh,fontFace:FONT,fontSize:rows.length>12?9:11,color:C.dark,valign:'middle',border:{type:'solid',pt:0.75,color:'A6A6A6'},margin:[2,6,2,6]});
+  }
+  // Condições
+  { const s=frame(pptx,logo,st.doc,page++); title(s,`${nInv+1}. CONDIÇÕES COMERCIAIS`,0.95);
+    const c=st.cond; const pairs=[['Modalidade de transporte',c.cTransporte],['Prazo de entrega',c.cPrazo],['Validade da proposta',fmtDate(st.validade)],['Condição de pagamento',c.cPagamento],['Garantia',c.cGarantia],['Instalação e infraestrutura',c.cInstalacao],['Escopo',c.cEscopo],['Aceite',c.cAceite]].filter(p=>p[1]);
+    s.addTable(pairs.map(([k,v])=>[{text:k,options:{bold:true,fill:{color:C.labelBg}}},{text:v}]),{x:0.75,y:1.6,w:8.5,colW:[2.45,6.05],fontFace:FONT,fontSize:10,color:C.dark,valign:'middle',border:{type:'solid',pt:0.75,color:'A6A6A6'},margin:[4,7,4,7],autoPage:false});
+  }
+  // Contatos
+  { const s=frame(pptx,logo,st.doc,page++);
+    s.addText('Ficamos à disposição para quaisquer dúvidas ou esclarecimentos. Será um prazer auxiliá-lo!',{x:0.9,y:1.4,w:8.2,h:0.4,fontFace:FONT,fontSize:13,color:'333333',margin:0});
+    s.addText($('obrigado').value||'Obrigado!',{x:0.9,y:2.25,w:5,h:0.5,fontFace:FONT,fontSize:22,bold:true,color:C.dark,margin:0});
+    const block=(n,t,e,c)=>[n,t,e,c].filter(Boolean).map((x,i,a)=>({text:x,options:{breakLine:i<a.length-1}}));
+    const v=block($('vNome').value,$('vTel').value,$('vEmail').value,$('vCargo').value);
+    const t=block($('tNome').value,$('tTel').value,$('tEmail').value,$('tCargo').value);
+    if(v.length) s.addText(v,{x:0.9,y:3.1,w:4.2,h:1.3,fontFace:FONT,fontSize:12,bold:true,color:C.dark,lineSpacingMultiple:1.5,valign:'top',margin:0});
+    if(t.length) s.addText(t,{x:4.9,y:3.1,w:4.2,h:1.3,fontFace:FONT,fontSize:12,bold:true,color:C.dark,align:'right',lineSpacingMultiple:1.5,valign:'top',margin:0});
+  }
+  return pptx;
+}
+
+function validate(st){
+  const miss=[]; if(!st.doc) miss.push('nº do documento'); if(!st.cliente) miss.push('nome do cliente'); if(!st.data) miss.push('data');
+  const valid=st.eqs.filter(e=>e.nome); if(!valid.length) miss.push('pelo menos um equipamento');
+  const semValor=valid.filter(e=>!parseBRL(e.valor)).map(e=>e.nome);
+  return {miss, semValor};
+}
+let dl=null; (async()=>{ try{ dl = window.claude && await window.claude.use('downloads'); }catch(e){ dl=null; } })();
+const safeName=s=>String(s).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim();
+const fileOf=st=>`${safeName(st.doc)} ${safeName(st.cliente)} - PROPOSTA TÉCNICO-COMERCIAL.pptx`;
+function check(say){
+  const st=collect(); const {miss,semValor}=validate(st);
+  if(miss.length){ say('Falta preencher: '+miss.join(', ')+'.','err'); return null; }
+  return {st,semValor};
+}
+// Saves the .pptx: Claude downloads capability first, then the browser's own download.
+async function savePptx(st, say){
+  const pptx=await build(st, new PptxGenJS());
+  const blob=await pptx.write({outputType:'blob'});
+  const filename=fileOf(st);
+  try{
+    if(dl){ await dl.save({filename, data:blob}); say('PowerPoint salvo: '+filename,'ok'); return blob; }
+  }catch(err){
+    const code=err&&err.code;
+    if(code==='declined'){ say('Download cancelado.',''); return blob; }
+    if(code==='rate_limited'){ say('Já existe um download aguardando confirmação. Conclua e tente de novo.','err'); return blob; }
+    // any other refusal: fall through to the browser download
+  }
+  try{ await pptx.writeFile({fileName:filename}); say('PowerPoint gerado: '+filename+'. Se não aparecer nos downloads, use "Visualizar apresentação".','ok'); }
+  catch(e){ say('O navegador bloqueou o download. Use "Visualizar apresentação" e salve em PDF.','err'); }
+  return blob;
+}
+$('btnGen').addEventListener('click', async ()=>{
+  const c=check(status); if(!c) return;
+  const btn=$('btnGen'); btn.disabled=true; status(c.semValor.length?`Gerando… (${c.semValor.length} item(ns) sem valor sairão com "—")`:'Gerando…');
+  try{ await savePptx(c.st, status); }
+  catch(err){ status('Não foi possível gerar o arquivo'+(err&&err.message?': '+err.message:'.')+' Use "Visualizar apresentação".','err'); }
+  finally{ btn.disabled=false; }
+});
+
+// ---------- Preview (same build() calls, drawn as HTML) ----------
+class PreviewDeck{
+  constructor(){ this.slides=[]; this.ShapeType={line:'line',rect:'rect'}; }
+  addSlide(){ const items=[]; const s={items, background:null,
+    addImage(o){ items.push(['img',o]); }, addShape(t,o){ items.push(['shape',o,t]); },
+    addText(t,o){ items.push(['text',o,t]); }, addTable(r,o){ items.push(['table',o,r]); } };
+    this.slides.push(s); return s; }
+}
+// Units: 'cqw' scales with the preview window; 'px' draws a fixed 960x540 slide for the PDF export.
+let UNIT='cqw';
+const IN=x=>UNIT==='px'?(x*96).toFixed(2)+'px':(x*10)+'cqw', PT=p=>UNIT==='px'?(p*96/72).toFixed(2)+'px':(p*10/72).toFixed(3)+'cqw', HEX=c=>'#'+(c||'000000');
+function box(el,o){ el.style.left=IN(o.x); el.style.top=IN(o.y); if(o.w!=null) el.style.width=IN(o.w); if(o.h!=null) el.style.height=IN(o.h); }
+function textStyle(el,o){ if(o.fontSize) el.style.fontSize=PT(o.fontSize); if(o.bold) el.style.fontWeight='700'; if(o.color) el.style.color=HEX(o.color);
+  if(o.fontFace&&o.fontFace!==FONT) el.style.fontFamily=o.fontFace+',sans-serif'; if(o.align) el.style.textAlign=o.align; }
+function drawText(t,o){
+  const el=document.createElement('div'); el.className='tx'; box(el,o); textStyle(el,o);
+  el.style.justifyContent=o.valign==='middle'?'center':o.valign==='bottom'?'flex-end':'flex-start';
+  el.style.lineHeight=(1.2*(o.lineSpacingMultiple||1)).toFixed(2);
+  const list=typeof t==='string'?[{text:t,options:{}}]:t; let p=document.createElement('p'); el.appendChild(p);
+  list.forEach((r,i)=>{ const sp=document.createElement('span'); sp.textContent=r.text; const ro=r.options||{};
+    if(ro.bold) sp.style.fontWeight='700'; if(ro.color) sp.style.color=HEX(ro.color);
+    if(ro.underline){ sp.style.textDecoration='underline'; if(ro.underline.color) sp.style.textDecorationColor=HEX(ro.underline.color); }
+    p.appendChild(sp);
+    if(ro.breakLine && i<list.length-1){ if(o.paraSpaceAfter) p.style.marginBottom=PT(o.paraSpaceAfter); p=document.createElement('p'); el.appendChild(p); } });
+  return el;
+}
+function drawTable(rows,o){
+  const tb=document.createElement('table'); box(tb,{x:o.x,y:o.y,w:o.w}); textStyle(tb,o);
+  const m=o.margin||[2,4,2,4], bd=o.border?`${PT(o.border.pt||1)} solid ${HEX(o.border.color)}`:'none';
+  const cg=document.createElement('colgroup'); (o.colW||[]).forEach(w=>{ const c=document.createElement('col'); c.style.width=IN(w); cg.appendChild(c); }); tb.appendChild(cg);
+  rows.forEach(r=>{ const tr=document.createElement('tr'); if(o.rowH) tr.style.height=IN(o.rowH);
+    r.forEach(cell=>{ const td=document.createElement('td'); const c=typeof cell==='object'&&cell?cell:{text:String(cell??'')}; const co=c.options||{};
+      td.textContent=c.text; td.style.border=bd; td.style.padding=m.map(PT).join(' '); td.style.verticalAlign=o.valign==='middle'?'middle':'top';
+      if(co.bold) td.style.fontWeight='700'; if(co.color) td.style.color=HEX(co.color); if(co.fill) td.style.background=HEX(co.fill.color); if(co.align) td.style.textAlign=co.align;
+      tr.appendChild(td); });
+    tb.appendChild(tr); });
+  return tb;
+}
+function drawSlide(s){
+  const d=document.createElement('div'); d.className='sl';
+  s.items.forEach(([k,o,x])=>{
+    if(k==='img'){ const im=document.createElement('img'); im.src=o.data; im.alt=''; box(im,o); d.appendChild(im); }
+    else if(k==='shape'){ const el=document.createElement('div'); box(el,o);
+      if(x==='line'){ el.style.height='0'; el.style.borderTop=`${PT((o.line&&o.line.width)||1)} solid ${HEX(o.line&&o.line.color)}`; }
+      else { if(o.fill) el.style.background=HEX(o.fill.color); if(o.line&&o.line.width) el.style.border=`${PT(o.line.width)} solid ${HEX(o.line.color)}`; }
+      d.appendChild(el); }
+    else if(k==='text') d.appendChild(drawText(x,o));
+    else if(k==='table') d.appendChild(drawTable(x,o));
+  });
+  return d;
+}
+let pvState=null, pvUrl=null;
+function pvSay(msg,kind){ const m=$('pvMsg'); m.textContent=msg; m.className='pv-msg'+(kind?' '+kind:''); }
+$('btnView').addEventListener('click', async ()=>{
+  const c=check(status); if(!c) return;
+  const btn=$('btnView'); btn.disabled=true; status('Montando a visualização…');
+  try{
+    const deck=await build(c.st, new PreviewDeck());
+    const body=$('pvBody'); body.textContent='';
+    deck.slides.forEach((s,i)=>{ body.appendChild(drawSlide(s)); const n=document.createElement('p'); n.className='pv-n'; n.textContent=`Slide ${i+1} de ${deck.slides.length}`; body.appendChild(n); });
+    pvState=c.st; pvDeck=deck; $('pvLink').hidden=true; $('pvPdfLink').hidden=true; if(pvUrl){ URL.revokeObjectURL(pvUrl); pvUrl=null; } if(pdfUrl){ URL.revokeObjectURL(pdfUrl); pdfUrl=null; }
+    pvSay('','');
+    $('pv').hidden=false; document.body.style.overflow='hidden'; body.scrollTop=0; $('pvClose').focus(); status('');
+    // ready-made .pptx link: right-click → "Salvar link como…" works even where the page can't start a download
+    const st=c.st; pvSay('Preparando o arquivo do PowerPoint…','');
+    build(st, new PptxGenJS()).then(p=>p.write({outputType:'blob'})).then(blob=>{
+      if(pvState!==st) return;
+      if(pvUrl) URL.revokeObjectURL(pvUrl); pvUrl=URL.createObjectURL(blob);
+      const a=$('pvLink'); a.href=pvUrl; a.download=fileOf(st); a.hidden=false;
+      pvSay('Para salvar o PowerPoint: clique com o botão direito em "PowerPoint (.pptx)" e escolha "Salvar link como…".','ok');
+    }).catch(()=>pvSay('',''));
+  }catch(err){ status('Não foi possível montar a visualização'+(err&&err.message?': '+err.message:'.'),'err'); }
+  finally{ btn.disabled=false; }
+});
+function pvCloseFn(){ $('pv').hidden=true; document.body.style.overflow=''; $('btnView').focus(); }
+$('pvClose').addEventListener('click', pvCloseFn);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('pv').hidden) pvCloseFn(); });
+let pvDeck=null, pdfUrl=null;
+// Builds the PDF in the page: each slide drawn at 960x540, photographed by html2canvas, placed on a 10x5.625in jsPDF page.
+async function makePdf(deck, onStep){
+  const host=document.createElement('div'); host.style.cssText='position:fixed;left:-12000px;top:0;width:960px;pointer-events:none';
+  document.body.appendChild(host);
+  try{
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'in',format:[10,5.625],compress:true});
+    for(let i=0;i<deck.slides.length;i++){
+      onStep(i+1,deck.slides.length);
+      UNIT='px'; let el; try{ el=drawSlide(deck.slides[i]); }finally{ UNIT='cqw'; }
+      el.style.width='960px'; el.style.height='540px'; el.style.aspectRatio='auto'; el.style.boxShadow='none';
+      host.textContent=''; host.appendChild(el);
+      await Promise.all([...el.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r;})));
+      const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true});
+      if(i) pdf.addPage([10,5.625],'landscape');
+      pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,10,5.625);
+    }
+    return pdf.output('blob');
+  }finally{ host.remove(); }
+}
+$('pvPdf').addEventListener('click', async ()=>{
+  if(!pvDeck) return; const b=$('pvPdf'); b.disabled=true;
+  const filename=fileOf(pvState).replace(/\.pptx$/,'.pdf');
+  try{
+    const blob=await makePdf(pvDeck,(i,n)=>pvSay(`Montando o PDF… slide ${i} de ${n}`,''));
+    if(pdfUrl) URL.revokeObjectURL(pdfUrl); pdfUrl=URL.createObjectURL(blob);
+    const a=$('pvPdfLink'); a.href=pdfUrl; a.download=filename; a.hidden=false;
+    let done=false;
+    if(dl){ try{ await dl.save({filename, data:blob}); pvSay('PDF salvo: '+filename,'ok'); done=true; }
+      catch(err){ if(err&&err.code==='declined'){ pvSay('Download cancelado. Clique em "Baixar PDF" de novo ou use o "Link direto do PDF".',''); done=true; } } }
+    if(!done){ try{ a.click(); pvSay('PDF gerado: '+filename+'. Se não baixou, clique com o botão direito em "Link direto do PDF" → "Salvar link como…".','ok'); }
+      catch(e){ pvSay('Clique com o botão direito em "Link direto do PDF" → "Salvar link como…".','err'); } }
+  }catch(err){ pvSay('Não foi possível montar o PDF'+(err&&err.message?': '+err.message:'.'),'err'); }
+  finally{ b.disabled=false; }
+});
+$('pvPptx').addEventListener('click', async ()=>{
+  if(!pvState) return; const b=$('pvPptx'); b.disabled=true; pvSay('Gerando o PowerPoint…','');
+  try{
+    const blob=await savePptx(pvState, pvSay);
+    // extra way out: a plain link the browser can open or save ("Salvar link como…")
+    if(pvUrl) URL.revokeObjectURL(pvUrl); pvUrl=URL.createObjectURL(blob);
+    const a=$('pvLink'); a.href=pvUrl; a.download=fileOf(pvState); a.hidden=false;
+  }catch(err){ pvSay('Não foi possível gerar o PowerPoint'+(err&&err.message?': '+err.message:'.')+' Salve em PDF.','err'); }
+  finally{ b.disabled=false; }
+});
+
+// ---------- boot ----------
+fetch('catalog.json').then(r=>r.json()).then(cat=>{
+  CATALOG=cat;
+  const cont=store.get(LS_CONT)||{}; FIELDS_CONT.forEach(k=>$(k).value=cont[k]!=null?cont[k]:DEF_CONT[k]);
+  const saved=store.get(LS);
+  if(saved && saved.eqs){ isExample=!!saved.example; apply(saved); }
+  else { isExample=true; apply(exampleState()); }
+}).catch(()=>status('Não consegui carregar o catálogo de equipamentos. Recarregue a página.','err'));
+})();
+</script>

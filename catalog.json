@@ -1,0 +1,1123 @@
+[
+ {
+  "id": "caf130",
+  "nome": "Moedor de Carne CAF 130",
+  "familia": "Moedores",
+  "desc": [
+   "O Moedor de Carne Industrial é a solução ideal para frigoríficos, indústrias alimentícias e processadores de alimentos que necessitam de alta produtividade, robustez e confiabilidade em operações contínuas. Projetado para atender linhas industriais de grande porte, o equipamento combina elevado desempenho, segurança operacional e flexibilidade para diferentes aplicações de moagem.",
+   "Construído totalmente em **aço inoxidável AISI 304** com acabamento sanitário, proporciona excelente resistência à corrosão, facilidade de higienização e longa vida útil. Seu projeto segue os conceitos de **Boas Práticas de Fabricação (BPF)** e atende às exigências das normas **NR10** e **NR12**, garantindo maior segurança para o operador e conformidade com os padrões da indústria alimentícia.",
+   "Além do processamento de carnes resfriadas e congeladas, o equipamento também pode ser utilizado na moagem de **frutas, legumes, queijos, gorduras e derivados**, oferecendo ampla versatilidade para diferentes processos produtivos. Opera com matérias-primas em temperaturas entre **-18 °C e 8 °C**, proporcionando flexibilidade para diversas aplicações industriais."
+  ],
+  "specs": [
+   [
+    "Fase",
+    "3"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Comprimento",
+    "132 cm"
+   ],
+   [
+    "Largura",
+    "105 cm"
+   ],
+   [
+    "Altura",
+    "174 cm"
+   ]
+  ]
+ },
+ {
+  "id": "esteira1600",
+  "nome": "Esteira Transportadora CAF 1600",
+  "familia": "Transporte",
+  "desc": [
+   "A Esteira Transportadora Industrial é a solução ideal para indústrias alimentícias que necessitam de um sistema confiável para movimentação contínua de produtos entre as diferentes etapas do processo produtivo. Desenvolvida para operações de alta demanda, oferece elevado desempenho, segurança operacional e facilidade de higienização, contribuindo para maior eficiência da linha de produção.",
+   "Construída em **aço inoxidável AISI 304** com acabamento sanitário, a esteira proporciona excelente resistência à corrosão, longa vida útil e conformidade com os elevados padrões de higiene exigidos pela indústria alimentícia. Seu projeto segue os conceitos de **Boas Práticas de Fabricação (BPF)** e atende às normas **NR10** e **NR12**, garantindo segurança durante a operação.",
+   "O equipamento utiliza **esteira modular taliscada de alto desempenho**, promovendo o transporte contínuo e estável dos produtos, mesmo em operações com elevada produtividade. Sua capacidade pode variar entre **300 kg/h e 10.000 kg/h**, adaptando-se às necessidades de diferentes processos industriais."
+  ],
+  "specs": [
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Comprimento",
+    "310 cm"
+   ],
+   [
+    "Largura",
+    "90 cm"
+   ],
+   [
+    "Altura",
+    "240 cm"
+   ],
+   [
+    "Peso líquido",
+    "212 kg"
+   ]
+  ]
+ },
+ {
+  "id": "rosca1800",
+  "nome": "Rosca Transportadora CAF 1800",
+  "familia": "Transporte",
+  "desc": [
+   "A **Rosca Transportadora** é a solução ideal para indústrias alimentícias que necessitam movimentar matérias-primas entre diferentes etapas do processo produtivo com eficiência, segurança e elevado padrão sanitário. Projetada para operações contínuas, proporciona transporte uniforme dos produtos, contribuindo para maior produtividade e melhor organização da linha de produção.",
+   "Construída em **aço inoxidável AISI 304** com acabamento sanitário, a rosca transportadora oferece alta resistência à corrosão, excelente durabilidade e facilidade de limpeza, atendendo às exigências da indústria alimentícia. Seu projeto segue os princípios das **Boas Práticas de Fabricação (BPF)** e está em conformidade com as normas **NR10** e **NR12**, garantindo maior segurança durante a operação."
+  ],
+  "specs": [
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Comprimento",
+    "280 cm"
+   ],
+   [
+    "Largura",
+    "72 cm"
+   ],
+   [
+    "Altura",
+    "233 cm"
+   ],
+   [
+    "Peso líquido",
+    "250 kg"
+   ]
+  ]
+ },
+ {
+  "id": "caf300",
+  "nome": "Misturadeira de Carne CAF 300",
+  "familia": "Misturadeiras",
+  "desc": [
+   "O Misturador Horizontal Automatizado é a solução ideal para indústrias alimentícias que exigem alto desempenho, padronização e controle preciso dos processos produtivos. Projetado para atender diferentes aplicações, oferece excelente eficiência na mistura de massas, embutidos, temperos e outros produtos que necessitam de homogeneidade e repetibilidade entre os lotes.",
+   "Seu sistema automatizado conta com **CLP e Interface Homem-Máquina (IHM) touchscreen de 7\"**, proporcionando uma operação intuitiva e rápida configuração dos parâmetros de trabalho. Além disso, permite o armazenamento de **até 98 receitas**, garantindo a repetibilidade dos processos e reduzindo a possibilidade de erros operacionais."
+  ],
+  "specs": [
+   [
+    "Produtividade",
+    "210 kg/batelada"
+   ],
+   [
+    "Consumo",
+    "2,2 kW/h"
+   ],
+   [
+    "Peso líquido",
+    "550 kg"
+   ],
+   [
+    "Altura",
+    "180 cm"
+   ],
+   [
+    "Largura",
+    "109 cm"
+   ],
+   [
+    "Comprimento",
+    "221 cm"
+   ]
+  ]
+ },
+ {
+  "id": "e30",
+  "nome": "Ensacadeira para Embutidos CAF E30",
+  "familia": "Embutidos",
+  "desc": [
+   "A **Ensacadeira para Embutidos CAF E30 Total Inox Hidráulica** é um equipamento profissional desenvolvido para otimizar a produção de embutidos com **mais potência, precisão e segurança**. Projetada para operações que exigem alta produtividade, proporciona um processo de ensaque rápido, uniforme e com excelente controle do fluxo de massa.",
+   "Seu sistema de **acionamento hidráulico** oferece força constante durante toda a operação, reduzindo o esforço do operador e garantindo maior rendimento na produção de linguiças, salsichas, salames, paios, mortadelas e outros embutidos.",
+   "Construída **totalmente em aço inox**, a Ensacadeira CAF E30 oferece elevada resistência à corrosão, facilidade de higienização e longa vida útil, atendendo às exigências da indústria alimentícia e às boas práticas de fabricação.",
+   "Além da robustez, o equipamento conta com **comandos de fácil operação**, estrutura reforçada e sistema desenvolvido para proporcionar segurança, confiabilidade e excelente desempenho em operações contínuas."
+  ],
+  "specs": [
+   [
+    "Potência do motor",
+    "1,1 kW (1,5 CV)"
+   ],
+   [
+    "Fase",
+    "1"
+   ],
+   [
+    "Voltagem",
+    "220V (monofásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Capacidade",
+    "30 L / 25 kg"
+   ],
+   [
+    "Produção média (funil grosso)",
+    "Até 250 kg/h"
+   ],
+   [
+    "Comprimento",
+    "1.072 mm"
+   ],
+   [
+    "Largura",
+    "667 mm"
+   ],
+   [
+    "Altura",
+    "1.352 mm"
+   ],
+   [
+    "Peso líquido",
+    "205 kg"
+   ]
+  ]
+ },
+ {
+  "id": "carro",
+  "nome": "Carro Basculante Inox ACV-200",
+  "familia": "Transporte",
+  "desc": [
+   "O **Carro Basculante Inox ACV-200** é a solução ideal para indústrias alimentícias, frigoríficos e processadores de alimentos que buscam eficiência na movimentação de matérias-primas e produtos ao longo da linha de produção. Projetado para suportar operações intensivas, alia resistência, higiene e ergonomia, proporcionando maior agilidade e segurança nas atividades diárias.",
+   "Fabricado totalmente em **aço inoxidável AISI 304**, o equipamento apresenta elevada resistência à corrosão, excelente durabilidade e longa vida útil, mesmo em ambientes industriais sujeitos à umidade e processos frequentes de higienização. Seu acabamento sanitário atende aos elevados padrões de higiene exigidos pela indústria alimentícia, contribuindo para a segurança dos alimentos e a redução do risco de contaminação.",
+   "Desenvolvido com base nos princípios das **Boas Práticas de Fabricação (BPF)**, o Carro Basculante Inox está em conformidade com as normas **NR12** e **NR17**, oferecendo maior segurança operacional e melhores condições ergonômicas para os operadores durante a movimentação e o descarregamento dos produtos."
+  ],
+  "specs": [
+   [
+    "Capacidade",
+    "200 L / 200 kg"
+   ],
+   [
+    "Comprimento",
+    "710 mm"
+   ],
+   [
+    "Largura",
+    "720 mm"
+   ],
+   [
+    "Altura",
+    "950 mm"
+   ],
+   [
+    "Peso líquido",
+    "43,8 kg"
+   ],
+   [
+    "Indicado para",
+    "Frigoríficos, indústrias alimentícias"
+   ]
+  ]
+ },
+ {
+  "id": "caf106",
+  "nome": "Moedor de Carne Industrial CAF 106 C",
+  "familia": "Moedores",
+  "desc": [
+   "O Moedor CAF 106 C é um moedor industrial totalmente em aço inox, com motor de 7,5 CV, desenvolvido para moagem contínua de grandes volumes de carne com segurança (NR-12) e padronização no resultado.",
+   "**Indicado para:** Frigoríficos, açougues de alto volume, supermercados, cozinhas industriais e fábricas de embutidos na produção de carne moída, hambúrgueres, almôndegas e linguiças.",
+   "Construído com bandeja, bocal, caracol e volante em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "5,5 kW (7,5CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia",
+    "6,13 kWh"
+   ],
+   [
+    "Comprimento",
+    "1081mm"
+   ],
+   [
+    "Largura",
+    "677mm"
+   ],
+   [
+    "Altura",
+    "1238mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "906mm"
+   ],
+   [
+    "Peso Líquido",
+    "280kg"
+   ],
+   [
+    "Peso Bruto",
+    "310kg"
+   ],
+   [
+    "Média moagem e remoagem",
+    "7,500kg/min ou 450kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "caf114",
+  "nome": "Moedor de Carne Industrial CAF 114 D/S",
+  "familia": "Moedores",
+  "desc": [
+   "O Moedor CAF 114 D/S é o moedor industrial de maior capacidade da linha CAF: estrutura total inox, motor de 10 CV e conformidade com a NR-12 para operação contínua em frigoríficos e indústrias.",
+   "**Indicado para:** Frigoríficos, açougues de alto volume, supermercados, cozinhas industriais e fábricas de embutidos na produção de carne moída, hambúrgueres, almôndegas e linguiças.",
+   "Construído com bandeja, bocal, caracol e volante em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "7,5 kW (10CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia",
+    "8,36 kWh"
+   ],
+   [
+    "Comprimento",
+    "1081mm"
+   ],
+   [
+    "Largura",
+    "677mm"
+   ],
+   [
+    "Altura",
+    "1238mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "906mm"
+   ],
+   [
+    "Peso Líquido",
+    "308kg"
+   ],
+   [
+    "Peso Bruto",
+    "341kg"
+   ],
+   [
+    "Média moagem e remoagem",
+    "10,835kg/min ou 650kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "caf82",
+  "nome": "Moedor de Carne CAF 82 Express",
+  "familia": "Moedores",
+  "desc": [
+   "O Moedor CAF 82 Express une alta produtividade e construção total inox em um equipamento compacto de 3 CV, com caçamba de 10 kg para alimentação rápida e moagem/remoagem de até 600 kg/hora.",
+   "**Indicado para:** Frigoríficos, açougues de alto volume, supermercados, cozinhas industriais e fábricas de embutidos na produção de carne moída, hambúrgueres, almôndegas e linguiças.",
+   "Construído com bocal, caracol, volante, disco e cruzeta em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil.",
+   "**Acessórios inclusos:** 1 disco 5mm; 1 cruzeta dupla; 1 disco 8mm; 1 cruzeta S."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "2,2 kW (3CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (monofásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia",
+    "2,44 kWh"
+   ],
+   [
+    "Comprimento",
+    "724mm"
+   ],
+   [
+    "Largura (Tampa Aberta)",
+    "433mm"
+   ],
+   [
+    "Altura (Tampa Aberta)",
+    "896mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "160mm"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "10Kg / 14,2L"
+   ],
+   [
+    "Peso Líquido",
+    "75,2 kg"
+   ],
+   [
+    "Peso Bruto",
+    "85,2 kg"
+   ],
+   [
+    "Moagem e remoagem em disco 5mm",
+    "10kg/min ou 600kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "hg22",
+  "nome": "Moedor e Misturador CAF HG 22",
+  "familia": "Moedores-misturadores",
+  "desc": [
+   "O Moedor e Misturador CAF HG 22 mistura e mói a carne no mesmo equipamento. Totalmente em aço inox e em conformidade com a NR-12, tem caçamba de 22 L (15 kg) e produz até 600 kg/hora.",
+   "**Indicado para:** Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
+   "Construído com bocal, caracol, volante, disco e cruzetas em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil.",
+   "**Acessórios inclusos:** 1 Cruzeta simples; 1 Disco 5mm."
+  ],
+  "specs": [
+   [
+    "Motorredutor Misturador",
+    "0,37 kW (1/2CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Motorredutor Moedor",
+    "1,1 kW (1,5CV)"
+   ],
+   [
+    "Consumo de Energia",
+    "1,73 kWh"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "22L/ 15kg"
+   ],
+   [
+    "Comprimento",
+    "1034mm"
+   ],
+   [
+    "Largura",
+    "439mm"
+   ],
+   [
+    "Altura (tampa aberta)",
+    "911mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "159mm"
+   ],
+   [
+    "Peso Líquido",
+    "77kg"
+   ],
+   [
+    "Peso Bruto",
+    "87kg"
+   ],
+   [
+    "Média Moagem e Remoagem",
+    "10kg/min ou 600kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "hg98",
+  "nome": "Moedor e Misturador CAF HG 98",
+  "familia": "Moedores-misturadores",
+  "desc": [
+   "O Moedor e Misturador CAF HG 98 mistura e mói a carne em um único equipamento total inox, com caçamba de 40 L (30 kg), pré-cortador e produção média de 840 kg/hora, em conformidade com a NR-12.",
+   "**Indicado para:** Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
+   "Construído com bocal, caracol, volante, disco, cruzetas e pré cortador em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil.",
+   "**Acessórios inclusos:** 1 Cruzeta dupla; 1 Disco 5mm; 1 pré-cortador."
+  ],
+  "specs": [
+   [
+    "Motorredutor Misturador",
+    "0,55 kW (3/4CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (monofásico), 220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Motorredutor Moedor",
+    "2,2 kW (3CV)"
+   ],
+   [
+    "Consumo de Energia",
+    "3,14 kWh"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "40L/ 30kg"
+   ],
+   [
+    "Comprimento",
+    "1105 mm"
+   ],
+   [
+    "Largura (Tampa Fechada)",
+    "522 mm"
+   ],
+   [
+    "Altura (Tampa Aberta)",
+    "1035 mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "163mm"
+   ],
+   [
+    "Peso Líquido",
+    "149 kg"
+   ],
+   [
+    "Peso Bruto",
+    "184 kg"
+   ],
+   [
+    "Média de moagem e remoagem",
+    "14,400kg/min ou 840kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "hg8098",
+  "nome": "Moedor e Misturador CAF HG 80/98 DS",
+  "familia": "Moedores-misturadores",
+  "desc": [
+   "O Moedor e Misturador CAF HG 80/98 DS foi projetado para produção industrial: caçamba de 83 L (56 kg), motor do moedor de 6 CV e média de 1.008 kg/hora de moagem e remoagem, todo em aço inox.",
+   "**Indicado para:** Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
+   "Construído com bocal, caracol, volante, disco, cruzetas e pré cortador em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil.",
+   "**Acessórios inclusos:** 1 Cruzeta dupla; 1 Disco 5mm; 1 pré-cortador."
+  ],
+  "specs": [
+   [
+    "Motorredutor Misturador",
+    "0,75 kW (1CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Motorredutor Moedor",
+    "4,5 kW (6CV)"
+   ],
+   [
+    "Consumo de Energia",
+    "5,83 kWh"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "83L / 56kg"
+   ],
+   [
+    "Comprimento",
+    "1598mm"
+   ],
+   [
+    "Largura (Tampa Fechada)",
+    "650mm"
+   ],
+   [
+    "Altura (Tampa Aberta)",
+    "1869mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "832mm"
+   ],
+   [
+    "Peso Líquido",
+    "270 kg"
+   ],
+   [
+    "Peso Bruto",
+    "319,4 kg"
+   ],
+   [
+    "Média de moagem e remoagem",
+    "16,8kg/min ou 1008kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "hg120",
+  "nome": "Moedor e Misturador CAF HG 120/114",
+  "familia": "Moedores-misturadores",
+  "desc": [
+   "O Moedor e Misturador CAF HG 120/114 é a solução para alta produção: caçamba de 120 L (100 kg), moedor de 10 CV e até 2.000 kg/hora, com estrutura total inox. Versão sem acoplamento.",
+   "**Indicado para:** Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
+   "Construído com bocal, caracol, volante, disco, cruzetas e pré cortador em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil.",
+   "**Acessórios inclusos:** 1 Cruzeta dupla; 1 Disco 5mm; 1 Pré-cortador."
+  ],
+  "specs": [
+   [
+    "Motorredutor Misturador",
+    "1,5 kW (2CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Motorredutor Moedor",
+    "7,5 kW (10CV)"
+   ],
+   [
+    "Consumo de Energia",
+    "9,83 kWh"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "120L/ 100kg"
+   ],
+   [
+    "Comprimento",
+    "1556 mm"
+   ],
+   [
+    "Largura",
+    "1390 mm"
+   ],
+   [
+    "Altura (Tampa Aberta)",
+    "2077 mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "743mm"
+   ],
+   [
+    "Peso Líquido",
+    "380 kg"
+   ],
+   [
+    "Peso Bruto",
+    "420 kg"
+   ],
+   [
+    "Média de moagem e remoagem",
+    "2.000kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "hg120ac",
+  "nome": "Moedor e Misturador CAF HG 120/114 Acoplado",
+  "familia": "Moedores-misturadores",
+  "desc": [
+   "O CAF HG 120/114 Acoplado reúne dois conjuntos misturador + moedor em linha, com duas caçambas de 100 kg, para produção contínua de até 2.000 kg/hora com mistura e moagem em sequência.",
+   "**Indicado para:** Frigoríficos, fábricas de embutidos, supermercados e açougues de alto volume que precisam misturar e moer a carne no mesmo equipamento, com padronização da massa e menos manuseio.",
+   "Construído com bocal, caracol, volante, disco, cruzetas e pré cortador em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Motorredutor Misturador Inferior",
+    "1,5 kW (2CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Motorredutor Moedor Inferior",
+    "7,5 kW (10CV)"
+   ],
+   [
+    "Motorredutor Misturador Superior",
+    "0,75 kW (1CV)"
+   ],
+   [
+    "Motorredutor Moedor Superior",
+    "7,5 kW (10CV)"
+   ],
+   [
+    "Consumo de Energia",
+    "18,81 kWh"
+   ],
+   [
+    "Capacidade da caçamba superior",
+    "100kg"
+   ],
+   [
+    "Capacidade da caçamba inferior",
+    "100kg"
+   ],
+   [
+    "Comprimento",
+    "2553mm"
+   ],
+   [
+    "Largura (com escada)",
+    "1364mm"
+   ],
+   [
+    "Altura (Tampa Aberta)",
+    "2548mm"
+   ],
+   [
+    "Altura até o centro do disco",
+    "770mm"
+   ],
+   [
+    "Peso Líquido",
+    "590kg"
+   ],
+   [
+    "Peso Bruto",
+    "635kg"
+   ],
+   [
+    "Média Moagem e Remoagem",
+    "2.000kg/hora"
+   ]
+  ]
+ },
+ {
+  "id": "m120",
+  "nome": "Misturadeira de Carnes CAF M120",
+  "familia": "Misturadeiras",
+  "desc": [
+   "A Misturadeira CAF M120 é totalmente em aço inox, com caçamba de 120 L e capacidade de 30 a 95 kg por mistura, garantindo massa homogênea e tempero uniforme. Em conformidade com a NR-12.",
+   "**Indicado para:** Fábricas de embutidos, frigoríficos, supermercados e açougues no preparo e tempero de massas para linguiças, hambúrgueres, almôndegas e quibes.",
+   "Construído com estrutura, caçamba, eixos, pás e tampa em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "1,5 kW (2CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (monofásico), 220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia",
+    "1,95kWh Mono / 1,85kWh TRI"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "120L (90 kg)"
+   ],
+   [
+    "Quantidade mínima para mistura",
+    "30kg"
+   ],
+   [
+    "Quantidade máxima para mistura",
+    "até 95kg"
+   ],
+   [
+    "Comprimento",
+    "1084 mm"
+   ],
+   [
+    "Largura (basculado)",
+    "659 mm"
+   ],
+   [
+    "Altura (caçamba fechada)",
+    "1013 mm"
+   ],
+   [
+    "Peso Líquido",
+    "132 kg"
+   ],
+   [
+    "Peso Bruto",
+    "162 kg"
+   ]
+  ]
+ },
+ {
+  "id": "m121",
+  "nome": "Misturadeira de Carnes CAF M121",
+  "familia": "Misturadeiras",
+  "desc": [
+   "A Misturadeira CAF M121 é totalmente em aço inox, com caçamba de 120 L e capacidade de 50 a 90 kg por mistura, ideal para padronizar massas e temperos. Em conformidade com a NR-12.",
+   "**Indicado para:** Fábricas de embutidos, frigoríficos, supermercados e açougues no preparo e tempero de massas para linguiças, hambúrgueres, almôndegas e quibes.",
+   "Construído com estrutura, caçamba, eixos, pás e tampa em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "1,5 kW (2CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (monofásico), 220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia (WEG)",
+    "1,95kWh Mono / 1,85kWh TRI"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "120L (90kg)"
+   ],
+   [
+    "Quantidade mínima para mistura",
+    "50kg"
+   ],
+   [
+    "Quantidade máxima para mistura",
+    "até 90kg"
+   ],
+   [
+    "Comprimento",
+    "1088 mm"
+   ],
+   [
+    "Largura",
+    "488 mm"
+   ],
+   [
+    "Altura (caçamba fechada)",
+    "1008 mm"
+   ],
+   [
+    "Peso Líquido",
+    "106 kg"
+   ],
+   [
+    "Peso Bruto",
+    "136 kg"
+   ]
+  ]
+ },
+ {
+  "id": "m180",
+  "nome": "Misturadeira de Carnes CAF M180",
+  "familia": "Misturadeiras",
+  "desc": [
+   "A Misturadeira CAF M180 é a misturadeira de maior capacidade da linha: caçamba de 180 L, de 50 a 150 kg por mistura, estrutura total inox e motor de 3 CV. Em conformidade com a NR-12.",
+   "**Indicado para:** Fábricas de embutidos, frigoríficos, supermercados e açougues no preparo e tempero de massas para linguiças, hambúrgueres, almôndegas e quibes.",
+   "Construído com estrutura, caçamba, eixos, pás e tampa em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "2,2 kW (3CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia (WEG)",
+    "2,57 kWh"
+   ],
+   [
+    "Capacidade da Caçamba",
+    "180L (150kg)"
+   ],
+   [
+    "Quantidade mínima para mistura",
+    "50kg"
+   ],
+   [
+    "Quantidade máxima para mistura",
+    "até 150kg"
+   ],
+   [
+    "Comprimento",
+    "1306 mm"
+   ],
+   [
+    "Largura (Caçamba Fechada)",
+    "1011 mm"
+   ],
+   [
+    "Altura (Caçamba Fechada)",
+    "1097 mm"
+   ],
+   [
+    "Peso Líquido",
+    "273 kg"
+   ],
+   [
+    "Peso Bruto",
+    "306 kg"
+   ]
+  ]
+ },
+ {
+  "id": "e16h",
+  "nome": "Ensacadeira Hidráulica CAF E-16 H",
+  "familia": "Embutidos",
+  "desc": [
+   "A Ensacadeira Hidráulica CAF E-16 H tem cilindro de 16 L (13 kg), acionamento hidráulico e construção total inox, produzindo até 125 kg/hora. Acompanha jogo com 5 funis em aço inox.",
+   "**Indicado para:** Fábricas de embutidos, frigoríficos, açougues e supermercados na produção de linguiças e embutidos com ritmo constante e menos esforço do operador.",
+   "Construído com tampa, pistão, tubo, estrutura e funis em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil.",
+   "**Acessórios inclusos:** 1 jogo de funis em aço inox contendo:; 1 funil extra fino; 1 funil fino; 1 funil médio; 1 funil grosso; 1 funil extra grosso."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "0,75kW (1CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (monofásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo",
+    "0,92 kW/h"
+   ],
+   [
+    "Capacidade",
+    "16L (13kg)"
+   ],
+   [
+    "Comprimento",
+    "1016mm"
+   ],
+   [
+    "Largura",
+    "638mm"
+   ],
+   [
+    "Altura",
+    "1213mm"
+   ],
+   [
+    "Peso Líquido",
+    "108,2kg"
+   ],
+   [
+    "Peso Bruto",
+    "115kg"
+   ],
+   [
+    "Produção média (Funil Grosso)",
+    "Até 125kg/h"
+   ]
+  ]
+ },
+ {
+  "id": "sfo310s",
+  "nome": "Serra Fita Industrial CAF SFO 3,10 S",
+  "familia": "Serras",
+  "desc": [
+   "A Serra Fita CAF SFO 3,10 S é a serra de uso industrial da CAF: total inox, motor de 3 CV, lâmina de 3.100 mm e mesa de 850 x 850 mm, em conformidade com a NR-12.",
+   "**Indicado para:** Frigoríficos, açougues e supermercados no corte de carnes com osso, peças congeladas, costelas e porcionamento em alto volume.",
+   "Construído com mesa, cabeçote, gabinete e volantes em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Motor",
+    "2,2 kW (3CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (trifásico), 380V (trifásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia",
+    "2,53 kWh"
+   ],
+   [
+    "Comprimento da Lâmina",
+    "3.100 mm"
+   ],
+   [
+    "Comprimento",
+    "1083 mm"
+   ],
+   [
+    "Largura",
+    "1064 mm"
+   ],
+   [
+    "Altura",
+    "1985 mm"
+   ],
+   [
+    "Altura até a mesa",
+    "850mm"
+   ],
+   [
+    "Altura máx da mesa até o encosto protetor",
+    "300mm"
+   ],
+   [
+    "Mesa (LxP)",
+    "850mm x 850mm"
+   ],
+   [
+    "Espaço entre coluna e fita",
+    "380mm"
+   ],
+   [
+    "Peso Líquido",
+    "176 kg"
+   ],
+   [
+    "Peso Bruto",
+    "212 kg"
+   ]
+  ]
+ },
+ {
+  "id": "vac620",
+  "nome": "Seladora a Vácuo CAF VAC 620-D BC",
+  "familia": "Embalagem",
+  "desc": [
+   "A Seladora a Vácuo CAF VAC 620-D BC tem câmara de 45 L, duas barras de selagem de 620 mm (frontal e traseira) e bomba de 24 m³/h, para embalar grandes peças e alto volume de produção.",
+   "**Indicado para:** Frigoríficos, açougues, supermercados, indústrias de alimentos e restaurantes na embalagem a vácuo de carnes, frios, queijos e porções, aumentando a validade e a apresentação do produto.",
+   "Construído com carenagem e bandejas em **aço inox**, oferece resistência à corrosão, facilidade de higienização e longa vida útil. Fabricado pela CAF Máquinas, com assistência técnica e peças originais em todo o Brasil."
+  ],
+  "specs": [
+   [
+    "Bomba a Vácuo",
+    "0,9kW (1,22 CV)"
+   ],
+   [
+    "Voltagem",
+    "220V (monofásico)"
+   ],
+   [
+    "Frequência nominal",
+    "60 Hz"
+   ],
+   [
+    "Consumo de Energia",
+    "1,43 kWh"
+   ],
+   [
+    "Vazão da bomba",
+    "24m³/h"
+   ],
+   [
+    "Potência",
+    "1,43 kW (1,94 CV)"
+   ],
+   [
+    "Velocidade",
+    "1-2 ciclos/minuto"
+   ],
+   [
+    "Vácuo final",
+    "-0,9bar (-675mmHg)"
+   ],
+   [
+    "Dimensões externas aberta (C x L x A)",
+    "720mm / 655mm / 1000mm"
+   ],
+   [
+    "Dimensões internas (C x L x A)",
+    "640mm / 500mm / 110mm"
+   ],
+   [
+    "Dimensões área útil (C x L x A)",
+    "640mm / 400mm / 170mm"
+   ],
+   [
+    "Volume da cuba",
+    "45L"
+   ],
+   [
+    "Peso Líquido",
+    "88kg"
+   ],
+   [
+    "Peso Bruto",
+    "100kg"
+   ],
+   [
+    "Comprimento da barra de selagem",
+    "620mm"
+   ],
+   [
+    "Quantidade de barras de solda",
+    "1 frontal e 1 traseira"
+   ]
+  ]
+ }
+]
