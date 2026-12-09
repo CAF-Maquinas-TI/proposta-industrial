@@ -73,6 +73,9 @@ details.edit .inner{display:grid;gap:10px;margin-top:10px}
 fieldset{border:1px solid var(--line);border-radius:9px;padding:12px;margin:0;display:grid;gap:10px;min-width:0}
 legend{font-family:var(--display);font-weight:700;font-size:13px;padding:0 4px}
 .photo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.parts{display:grid;gap:8px}
+.parts-h{font-size:12.5px;font-weight:600;color:var(--muted)}
+.part{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 .gate{min-height:70vh;display:grid;place-items:center;padding-block:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .gate form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:14px;width:100%;max-width:360px;box-sizing:border-box}
@@ -281,14 +284,17 @@ const DEF_CONT = { vNome:'Daniele Pereira', vCargo:'Consultora Comercial', vTel:
 const FIELDS_DOC = ['doc','data','validade','cliente','responsavel','clienteCnpj','clienteCidade'];
 const FIELDS_COND = Object.keys(DEF_COND), FIELDS_CONT = Object.keys(DEF_CONT);
 
-let eqs = []; // {uid, id, qtd, valor, nome, desc(text), specs(text), photo(dataURL|null)}
+let eqs = []; // {uid, id, qtd, valor, nome, desc(text), specs(text), photo(dataURL|null), dif(text), indicado, parts[{img,cap}]}
+const asset = p => p; // no arquivo único (build_standalone.js) vira a imagem embutida
 let uidSeq = 1;
 
 function catItem(id){ return CATALOG.find(c=>c.id===id); }
 function newEq(id){
   const c = catItem(id);
-  return { uid:uidSeq++, id:id||'', qtd:1, valor:'', nome:c?c.nome:'', desc:c?c.desc.join('\n\n'):'', specs:c?c.specs.map(s=>s.join(': ')).join('\n'):'', photo:null };
+  return { uid:uidSeq++, id:id||'', qtd:1, valor:'', nome:c?c.nome:'', desc:c?c.desc.join('\n\n'):'', specs:c?c.specs.map(s=>s.join(': ')).join('\n'):'', photo:null, ...tecOf(c) };
 }
+function tecOf(c){ return { dif:c&&c.dif?c.dif.join('\n'):'', indicado:c&&c.indicado||'', parts:c&&c.parts?c.parts.map(p=>({...p})):[] }; }
+const hasDet = e => !!(String(e.dif||'').trim() || (e.parts&&e.parts.length));
 
 function exampleState(){
   const ids=[['caf130',178000],['esteira1600',88500],['rosca1800',120400],['caf300',6500],['e30',null],['carro',179000]];
@@ -321,6 +327,12 @@ function renderEqs(){
           <label>Nome no slide<input id="eq-n-${e.uid}" data-f="nome" value="${esc(e.nome)}"></label>
           <label>Descrição <small>— parágrafos separados por linha em branco; **texto** sai em negrito</small><textarea id="eq-d-${e.uid}" data-f="desc" rows="7">${esc(e.desc)}</textarea></label>
           <label>Ficha técnica <small>— uma linha por item, no formato "Campo: valor"</small><textarea id="eq-s-${e.uid}" data-f="specs" rows="6">${esc(e.specs)}</textarea></label>
+          <label>Detalhes construtivos <small>— um por linha (slide ${i+1}.3)</small><textarea id="eq-dif-${e.uid}" data-f="dif" rows="6">${esc(e.dif)}</textarea></label>
+          <label>Indicado para<input id="eq-ind-${e.uid}" data-f="indicado" value="${esc(e.indicado)}"></label>
+          <div class="parts"><span class="parts-h">Fotos de detalhe (caracóis, sensores, caçambas…) — até 4</span>
+            ${(e.parts||[]).map((p,j)=>`<div class="part"><img class="thumb" alt="" src="${esc(p.img.startsWith('data:')?p.img:asset(p.img))}"><label>Legenda<input id="eq-pc-${e.uid}-${j}" data-f="pcap" data-i="${j}" value="${esc(p.cap)}"></label><button class="btn-ghost" type="button" data-act="rmpart" data-i="${j}" aria-label="Remover foto de detalhe ${j+1}">Remover</button></div>`).join('')}
+            ${(e.parts||[]).length<4?`<div><label class="btn-ghost" style="display:inline-block;cursor:pointer">Adicionar foto de detalhe<input id="eq-pa-${e.uid}" type="file" accept="image/*" data-f="part" hidden></label></div>`:''}
+          </div>
           <div class="photo-row">
             <label class="btn-ghost" style="display:inline-block;cursor:pointer">Trocar foto<input id="eq-p-${e.uid}" type="file" accept="image/*" data-f="photo" hidden></label>
             ${e.photo?'<button class="btn-ghost" type="button" data-act="rmphoto">Voltar à foto do catálogo</button>':''}
@@ -335,20 +347,23 @@ function renderEqs(){
 
 $('eqList').addEventListener('change', ev => {
   const box=ev.target.closest('.eq'); if(!box) return; const e=eqs.find(x=>x.uid==box.dataset.uid); const f=ev.target.dataset.f;
-  if(f==='id'){ const n=newEq(ev.target.value==='__custom'?'':ev.target.value); Object.assign(e,{id:ev.target.value,nome:n.nome,desc:n.desc,specs:n.specs,photo:null}); renderEqs(); save(); return; }
+  if(f==='id'){ const n=newEq(ev.target.value==='__custom'?'':ev.target.value); Object.assign(e,{id:ev.target.value,nome:n.nome,desc:n.desc,specs:n.specs,photo:null,dif:n.dif,indicado:n.indicado,parts:n.parts}); renderEqs(); save(); return; }
+  if(f==='part'){ const file=ev.target.files[0]; if(!file) return; toJpeg(file).then(url=>{ (e.parts=e.parts||[]).push({img:url,cap:''}); renderEqs(); save(); }).catch(()=>status('Não foi possível ler essa imagem. Use JPG ou PNG.','err')); return; }
   if(f==='photo'){ const file=ev.target.files[0]; if(!file) return; toJpeg(file).then(url=>{e.photo=url; renderEqs(); save();}).catch(()=>status('Não foi possível ler essa imagem. Use JPG ou PNG.','err')); return; }
   if(f==='valor'){ const v=parseBRL(ev.target.value); e.valor = v? v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : ''; ev.target.value=e.valor; }
   summarize(); save();
 });
 $('eqList').addEventListener('input', ev => {
   const box=ev.target.closest('.eq'); if(!box) return; const e=eqs.find(x=>x.uid==box.dataset.uid); const f=ev.target.dataset.f;
-  if(['qtd','valor','nome','desc','specs'].includes(f)){ e[f]=ev.target.value; summarize(); saveSoon(); }
+  if(['qtd','valor','nome','desc','specs','dif','indicado'].includes(f)){ e[f]=ev.target.value; summarize(); saveSoon(); }
+  if(f==='pcap'){ const p=(e.parts||[])[+ev.target.dataset.i]; if(p){ p.cap=ev.target.value; saveSoon(); } }
 });
 $('eqList').addEventListener('click', ev => {
   const b=ev.target.closest('button[data-act]'); if(!b) return; const box=b.closest('.eq'); const e=eqs.find(x=>x.uid==box.dataset.uid);
   if(b.dataset.act==='rm'){ eqs=eqs.filter(x=>x!==e); }
   if(b.dataset.act==='rmphoto'){ e.photo=null; }
-  if(b.dataset.act==='reset'){ const n=newEq(e.id); Object.assign(e,{nome:n.nome,desc:n.desc,specs:n.specs}); }
+  if(b.dataset.act==='reset'){ const n=newEq(e.id); Object.assign(e,{nome:n.nome,desc:n.desc,specs:n.specs,dif:n.dif,indicado:n.indicado,parts:n.parts}); }
+  if(b.dataset.act==='rmpart'){ (e.parts||[]).splice(+b.dataset.i,1); }
   renderEqs(); save();
 });
 $('btnAdd').addEventListener('click', ()=>{ eqs.push(newEq('')); renderEqs(); save(); const s=document.querySelector(`#eq-sel-${eqs[eqs.length-1].uid}`); s&&s.focus(); });
@@ -362,14 +377,14 @@ function summarize(){
   if(!valid.length){ const p=document.createElement('div'); p.style.color='var(--muted)'; p.textContent='Nenhum equipamento adicionado.'; items.appendChild(p); }
   valid.forEach((e,i)=>{ const d=document.createElement('div'); const a=document.createElement('span'); a.textContent=`${i+1}. ${(parseInt(e.qtd)||1)>1? e.qtd+'× ':''}${e.nome}`; const b=document.createElement('span'); b.className='money'; b.textContent=parseBRL(e.valor)?brl(lineTotal(e)):'sem valor'; if(!parseBRL(e.valor)) b.style.color='var(--red-ink)'; d.append(a,b); items.appendChild(d); });
   $('sumTotal').textContent=brl(valid.reduce((s,e)=>s+lineTotal(e),0));
-  const sl=['Capa']; valid.forEach((e,i)=>{ sl.push(`${i+1}.1 ${e.nome}`); sl.push(`${i+1}.2 Ficha técnica`); });
+  const sl=['Capa','Quem somos']; valid.forEach((e,i)=>{ sl.push(`${i+1}.1 ${e.nome}`); sl.push(`${i+1}.2 Ficha técnica`); if(hasDet(e)) sl.push(`${i+1}.3 Detalhes construtivos`); });
   sl.push(`${valid.length+1}. Investimento`, `${valid.length+2}. Condições comerciais`, 'Contatos');
   const ol=$('sumSlides'); ol.textContent=''; sl.forEach((t,i)=>{ const li=document.createElement('li'); const n=document.createElement('span'); n.textContent=i+1; const s=document.createElement('span'); s.textContent=t; li.append(n,s); ol.appendChild(li); });
 }
 
 // ---------- state ----------
 function collect(){ const o={}; FIELDS_DOC.forEach(k=>o[k]=$(k).value); o.cond={}; FIELDS_COND.forEach(k=>o.cond[k]=$(k).value); o.eqs=eqs; return o; }
-function apply(st){ FIELDS_DOC.forEach(k=>$(k).value=st[k]||''); FIELDS_COND.forEach(k=>$(k).value=(st.cond&&st.cond[k]!=null)?st.cond[k]:DEF_COND[k]); eqs=(st.eqs||[]).map(e=>({...e,uid:uidSeq++})); $('exampleBanner').hidden=!st.example; renderEqs(); }
+function apply(st){ FIELDS_DOC.forEach(k=>$(k).value=st[k]||''); FIELDS_COND.forEach(k=>$(k).value=(st.cond&&st.cond[k]!=null)?st.cond[k]:DEF_COND[k]); eqs=(st.eqs||[]).map(e=>({...(e.dif===undefined?tecOf(catItem(e.id)):{}),...e,uid:uidSeq++})); $('exampleBanner').hidden=!st.example; renderEqs(); }
 let isExample=false, tSave=null;
 function save(){ const st=collect(); st.example=isExample; store.set(LS,st); const c={}; FIELDS_CONT.forEach(k=>c[k]=$(k).value); store.set(LS_CONT,c); }
 function saveSoon(){ clearTimeout(tSave); tSave=setTimeout(save,400); }
@@ -408,6 +423,7 @@ async function build(st, pptx){
   const logo=await loadImg('img/logo.png');
   const valid=st.eqs.filter(e=>e.nome);
   const photos=await Promise.all(valid.map(e=>{ const s=photoSrc(e); return s?loadImg(s).catch(()=>null):Promise.resolve(null); }));
+  const parts=await Promise.all(valid.map(e=>Promise.all((e.parts||[]).slice(0,4).map(p=>loadImg(p.img.startsWith('data:')?p.img:asset(p.img)).catch(()=>null)))));
   let page=1;
 
   // Capa
@@ -418,12 +434,43 @@ async function build(st, pptx){
     const rows=[[L('DOCUMENTO'),V(st.doc),L('DATA'),V(fmtDate(st.data))],[L('FORNECEDOR'),V($('fNome').value),L('CNPJ'),V($('fCnpj').value,true)],[L('CLIENTE'),V(st.cliente,true),L('RESPONSÁVEL'),V(st.responsavel)]];
     if(st.clienteCnpj||st.clienteCidade) rows.push([L('CNPJ CLIENTE'),V(st.clienteCnpj),L('CIDADE/UF'),V(st.clienteCidade)]);
     s.addTable(rows,{x:0.68,y:1.98,w:8.25,colW:[1.45,2.65,1.45,2.7],rowH:0.27,fontFace:FONT,fontSize:9,valign:'middle',border:{type:'solid',pt:0.75,color:'C9CACE'},margin:[2,8,2,8]});
-    const cy=rows.length>3?3.4:3.15;
-    s.addShape(pptx.ShapeType.rect,{x:0.7,y:cy,w:8.2,h:1.65,fill:{color:'FFFFFF'},line:{color:'C9CACE',width:1}});
-    s.addShape(pptx.ShapeType.rect,{x:1.05,y:cy+0.25,w:5.1,h:1.15,fill:{color:'F2F3F5'},line:{color:'F2F3F5',width:0}});
-    s.addText([{text:'Nossa ',options:{color:C.dark}},{text:'Missão, Visão e Valores',options:{color:C.dark,bold:true,underline:{style:'sng',color:C.red}}}],{x:1.05,y:cy+0.33,w:5.1,h:0.45,fontFace:FONT,fontSize:17,align:'center',margin:0});
-    s.addText('Investimos continuamente no aprimoramento de seus processos e no desenvolvimento de novos produtos, ampliando seu portfólio de soluções e levando sua assinatura de excelência para o Brasil e o mundo.',{x:1.3,y:cy+0.8,w:4.6,h:0.5,fontFace:FONT,fontSize:7.5,color:'333333',align:'center',margin:0});
-    const p=photos.find(Boolean); if(p) s.addImage(fit(p,6.5,cy+0.12,2.2,1.41));
+    // faixa com os equipamentos da proposta
+    const cy=rows.length>3?3.3:3.05, tiles=valid.map((e,i)=>[e,photos[i]]).filter(t=>t[1]).slice(0,4);
+    if(tiles.length){ const gap=0.15, tw=(8.25-gap*(tiles.length-1))/tiles.length, th=5.1-cy;
+      tiles.forEach(([e,p],i)=>{ const x=0.68+i*(tw+gap);
+        s.addShape(pptx.ShapeType.rect,{x,y:cy,w:tw,h:th,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}});
+        s.addImage(fit(p,x+0.1,cy+0.08,tw-0.2,th-0.46));
+        s.addText(e.nome,{x:x+0.08,y:cy+th-0.36,w:tw-0.16,h:0.3,fontFace:FONT,fontSize:8,bold:true,color:C.dark,align:'center',valign:'middle',margin:0}); }); }
+  }
+  // Quem somos (mesma estrutura da proposta de locação)
+  { const s=frame(pptx,logo,st.doc,page++);
+    s.addText('QUEM SOMOS',{x:0.42,y:0.14,w:6,h:0.5,fontFace:FONT,fontSize:22,bold:true,color:C.red,margin:0,valign:'middle'});
+    const bar=(x,y,w,t)=>{ s.addShape(pptx.ShapeType.rect,{x,y,w,h:0.28,fill:{color:C.red},line:{color:C.red,width:0}}); s.addText(t,{x,y,w,h:0.28,fontFace:FONT,fontSize:11,bold:true,color:'FFFFFF',align:'center',valign:'middle',margin:0}); };
+    const L=0.42, R=5.08, W=4.5;
+    bar(L,0.88,W,'Nossa história');
+    s.addImage(fit(logo,L+0.05,1.3,1.1,0.8));
+    s.addText(runs(['A **CAF Máquinas** tem **78 anos** de história, atua no mercado de **equipamentos para processamento de alimentos** e é **líder em equipamentos para processamento de proteínas** nos setores de varejo e foodservice, com linha completa para frigoríficos e indústrias.']),
+      {x:L+1.3,y:1.24,w:W-1.3,h:0.95,fontFace:FONT,fontSize:9,color:'1F1F1F',valign:'middle',margin:0});
+    [['78 anos','de história'],['+ 150','colaboradores'],['+18.000','unidades produzidas em 2025'],['27 Estados','presente em todo Brasil']].forEach(([a,b],i)=>{
+      const x=L+i*1.14, w=1.05;
+      s.addShape(pptx.ShapeType.rect,{x,y:2.3,w,h:0.78,fill:{color:'FFFFFF'},line:{color:'C9CACE',width:1}});
+      s.addText([{text:a,options:{bold:true,fontSize:11,breakLine:true}},{text:b,options:{fontSize:7.5}}],{x:x+0.04,y:2.3,w:w-0.08,h:0.78,fontFace:FONT,color:C.dark,align:'center',valign:'middle',margin:0}); });
+    bar(R,0.88,W,'Principais produtos');
+    const prods=[['caf130','Moedores'],['quebrador','Quebradores de blocos'],['caf300','Misturadeiras'],['tumbler800','Tumbler a vácuo'],['esteira1600','Esteiras'],['rosca1800','Roscas transportadoras']];
+    const pimgs=await Promise.all(prods.map(([id])=>loadImg(asset('img/'+id+'.jpg')).catch(()=>null)));
+    prods.forEach(([,cap],i)=>{ const x=R+(i%3)*1.5, y=1.24+Math.floor(i/3)*0.95;
+      if(pimgs[i]) s.addImage(fit(pimgs[i],x+0.1,y,1.3,0.66));
+      s.addText(cap,{x,y:y+0.67,w:1.5,h:0.2,fontFace:FONT,fontSize:8,bold:true,color:C.dark,align:'center',valign:'middle',margin:0}); });
+    bar(L,3.22,W,'Alguns de nossos clientes');
+    const clis=['jbs','brf','seara','minerva','aurora','frimesa','frigol','fortunee'];
+    const cimgs=await Promise.all(clis.map(k=>loadImg(asset('img/logo-cli-'+k+'.png')).catch(()=>null)));
+    cimgs.forEach((im,i)=>{ if(im) s.addImage(fit(im,L+0.08+(i%4)*1.12,3.6+Math.floor(i/4)*0.58,0.95,0.46)); });
+    s.addText('61 frigoríficos clientes  ·  72 unidades atendidas  ·  16 estados + exportação',{x:L,y:4.8,w:W,h:0.24,fontFace:FONT,fontSize:8,bold:true,color:C.gray,align:'center',valign:'middle',margin:0});
+    bar(R,3.22,W,'Certificações e Qualidade');
+    const iso=await loadImg(asset('img/logo-iso9001.png')).catch(()=>null);
+    if(iso) s.addImage(fit(iso,R+0.15,3.65,2.0,0.93));
+    s.addText([{text:'+ 20 ',options:{bold:true,fontSize:18}},{text:'patentes',options:{bold:true,fontSize:13}}],{x:R+2.35,y:3.65,w:2.1,h:0.45,fontFace:FONT,color:C.dark,valign:'middle',margin:0});
+    s.addText('Engenharia e fabricação próprias, projetos conforme NR-10, NR-12 e Boas Práticas de Fabricação.',{x:R+2.35,y:4.1,w:2.1,h:0.6,fontFace:FONT,fontSize:8,color:'333333',valign:'top',margin:0});
   }
   // Equipamentos
   valid.forEach((e,i)=>{
@@ -440,7 +487,30 @@ async function build(st, pptx){
       s.addTable(specs.map((r,j)=>[{text:r[0],options:{color:'4A4A4A',fill:{color:j%2?'FFFFFF':C.lightRow}}},{text:r[1],options:{color:C.valRed,fill:{color:j%2?'FFFFFF':C.lightRow}}}]),
         {x:0.8,y:1.85,w:5.4,colW:[2.5,2.9],rowH:rh,fontFace:FONT,fontSize:fz,valign:'middle',border:{type:'solid',pt:1.5,color:'FFFFFF'},margin:[2,10,2,12]}); }
     if(img){ s.addShape(pptx.ShapeType.rect,{x:6.5,y:1.35,w:3.0,h:3.55,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}}); s.addImage(fit(img,6.65,1.5,2.7,3.25)); }
+    if(hasDet(e)) detailSlide(e,n,img,parts[i]);
   });
+  function detailSlide(e,n,img,pimgs){
+    const s=frame(pptx,logo,st.doc,page++); title(s,`${n}.3 ${e.nome}`);
+    s.addText('DETALHES CONSTRUTIVOS',{x:0.8,y:1.38,w:5,h:0.35,fontFace:FONT,fontSize:15,bold:true,color:'7A7A7A',margin:0});
+    const items=String(e.dif||'').split('\n').map(t=>t.trim()).filter(Boolean);
+    const ind=String(e.indicado||'').trim(), bottom=ind?4.3:5.05;
+    if(items.length){ const len=items.join(' ').length;
+      const fz=Math.min(items.length<=6?10.5:items.length<=8?9.5:8.5, len<330?10.5:len<400?10:len<480?9.5:len<580?9:8.5);
+      const r=items.map((t,j)=>({text:t,options:{bullet:{code:'25A0',indent:14},breakLine:j<items.length-1}}));
+      s.addText(r,{x:0.8,y:1.85,w:5.0,h:bottom-1.85,fontFace:FONT,fontSize:fz,color:'1F1F1F',valign:'top',paraSpaceAfter:fz*0.55,lineSpacingMultiple:1.1,margin:0}); }
+    if(ind){ s.addShape(pptx.ShapeType.rect,{x:0.8,y:4.38,w:5.0,h:0.72,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}});
+      s.addShape(pptx.ShapeType.rect,{x:0.8,y:4.38,w:0.06,h:0.72,fill:{color:C.red},line:{color:C.red,width:0}});
+      s.addText([{text:'Indicado para: ',options:{bold:true,color:C.red}},{text:ind}],{x:0.98,y:4.4,w:4.75,h:0.68,fontFace:FONT,fontSize:8.5,color:'333333',valign:'middle',margin:0}); }
+    // fotos de detalhe (ou a foto do equipamento)
+    let tiles=(e.parts||[]).map((p,j)=>[pimgs[j],p.cap]).filter(t=>t[0]).slice(0,4);
+    if(!tiles.length && img) tiles=[[img,'']];
+    const X=6.1, Y=1.35, W=3.45, H=3.75, g=0.12, two=tiles.length>2;
+    const cols=two?2:1, rowsN=two?2:Math.max(1,tiles.length), tw=(W-g*(cols-1))/cols, th=(H-g*(rowsN-1))/rowsN;
+    tiles.forEach(([im,cap],j)=>{ const x=X+(j%cols)*(tw+g), y=Y+Math.floor(j/cols)*(th+g), ch=cap?0.26:0, w=(tiles.length===3&&j===2)?W:tw;
+      s.addShape(pptx.ShapeType.rect,{x,y,w,h:th,fill:{color:'F3F4F6'},line:{color:'F3F4F6',width:0}});
+      s.addImage(fit(im,x+0.08,y+0.08,w-0.16,th-0.16-ch));
+      if(cap) s.addText(cap,{x:x+0.06,y:y+th-ch-0.04,w:w-0.12,h:ch,fontFace:FONT,fontSize:7.5,bold:true,color:'4A4A4A',align:'center',valign:'middle',margin:0}); });
+  }
   const nInv=valid.length+1;
   // Investimento
   { const s=frame(pptx,logo,st.doc,page++); title(s,`${nInv}. INVESTIMENTO`,0.95);
@@ -531,7 +601,8 @@ function drawText(t,o){
   el.style.lineHeight=(1.2*(o.lineSpacingMultiple||1)).toFixed(2);
   const list=typeof t==='string'?[{text:t,options:{}}]:t; let p=document.createElement('p'); el.appendChild(p);
   list.forEach((r,i)=>{ const sp=document.createElement('span'); sp.textContent=r.text; const ro=r.options||{};
-    if(ro.bold) sp.style.fontWeight='700'; if(ro.color) sp.style.color=HEX(ro.color);
+    if(ro.bullet && !p.childNodes.length){ p.style.paddingLeft='1.3em'; p.style.textIndent='-1.3em'; const b=document.createElement('span'); b.textContent='■'; b.style.display='inline-block'; b.style.width='1.3em'; b.style.textIndent='0'; p.appendChild(b); }
+    if(ro.bold) sp.style.fontWeight='700'; if(ro.color) sp.style.color=HEX(ro.color); if(ro.fontSize) sp.style.fontSize=PT(ro.fontSize);
     if(ro.underline){ sp.style.textDecoration='underline'; if(ro.underline.color) sp.style.textDecorationColor=HEX(ro.underline.color); }
     p.appendChild(sp);
     if(ro.breakLine && i<list.length-1){ if(o.paraSpaceAfter) p.style.marginBottom=PT(o.paraSpaceAfter); p=document.createElement('p'); el.appendChild(p); } });
